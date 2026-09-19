@@ -1,0 +1,32 @@
+# Baseline Feed-Forward Network — Training Configuration
+
+model:
+  type: baseline_ffn
+  input_dim: 5          # lat, lon, wind, pressure, time_delta
+  hidden_dims: [128, 64, 32]
+  output_dim: 3         # predicted lat, lon, wind
+  dropout: 0.1
+
+data:
+  source: ibtracs
+  sequence_length: 4    # number of historical points as input
+  forecast_hours: [12, 24, 36]
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  normalize: true
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: adam
+  scheduler: step
+  scheduler_step_size: 30
+  scheduler_gamma: 0.5
+  early_stopping_patience: 15
+  checkpoint_dir: ./checkpoints/baseline
+
+evaluation:
+  metrics: [track_error_km, intensity_mae, rmse]

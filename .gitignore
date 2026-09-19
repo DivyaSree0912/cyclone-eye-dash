@@ -30,3 +30,39 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# ── Data & model artifacts (large binary files) ──
+data/raw/
+data/processed/
+data/splits/
+data/interim/
+checkpoints/
+*.nc
+*.nc4
+*.hdf5
+*.h5
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
+
+# ── Jupyter ──
+.ipynb_checkpoints/
+
+# ── Environment ──
+.env
+!.env.example
