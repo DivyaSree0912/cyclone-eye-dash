@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -19,6 +20,9 @@
  */
 
 @theme inline {
+  --font-sans: "Rajdhani", sans-serif;
+  --font-display: "Rajdhani", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -59,29 +63,45 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-header: var(--header);
+  --color-panel: var(--panel);
+  --color-map: var(--map);
+  --color-map-panel: var(--map-panel);
+  --color-map-line: var(--map-line);
+  --color-cyan: var(--cyan);
+  --color-alert: var(--alert);
+  --color-status: var(--status);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.125rem;
+  --background: oklch(0.105 0.025 249);
+  --foreground: oklch(0.93 0.018 227);
+  --card: oklch(0.14 0.03 245);
+  --card-foreground: oklch(0.93 0.018 227);
+  --popover: oklch(0.14 0.03 245);
+  --popover-foreground: oklch(0.93 0.018 227);
+  --primary: oklch(0.81 0.13 210);
+  --primary-foreground: oklch(0.105 0.025 249);
+  --secondary: oklch(0.17 0.032 242);
+  --secondary-foreground: oklch(0.9 0.02 220);
+  --muted: oklch(0.19 0.025 242);
+  --muted-foreground: oklch(0.62 0.035 225);
+  --accent: oklch(0.2 0.04 225);
+  --accent-foreground: oklch(0.9 0.03 210);
+  --destructive: oklch(0.64 0.23 25);
+  --destructive-foreground: oklch(0.97 0.01 25);
+  --border: oklch(0.29 0.04 229 / 70%);
+  --input: oklch(0.24 0.035 235);
+  --ring: oklch(0.78 0.14 210);
+  --header: oklch(0.115 0.028 246);
+  --panel: oklch(0.135 0.029 244);
+  --map: oklch(0.09 0.025 240);
+  --map-panel: oklch(0.13 0.03 240);
+  --map-line: oklch(0.38 0.06 220 / 65%);
+  --cyan: oklch(0.82 0.14 210);
+  --alert: oklch(0.65 0.24 25);
+  --status: oklch(0.79 0.18 153);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,5 +160,60 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    margin: 0;
+    min-width: 320px;
+    letter-spacing: 0;
   }
+}
+
+.leaflet-container {
+  background: var(--map);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.5) hue-rotate(155deg) brightness(0.78) contrast(1.15);
+}
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: linear-gradient(var(--map-line) 1px, transparent 1px), linear-gradient(90deg, var(--map-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.sst-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 420;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(ellipse at 52% 62%, oklch(0.7 0.2 35 / 38%), transparent 22%), radial-gradient(ellipse at 44% 48%, oklch(0.72 0.18 75 / 32%), transparent 30%), radial-gradient(ellipse at 68% 38%, oklch(0.65 0.18 15 / 28%), transparent 26%);
+  mix-blend-mode: screen;
+}
+
+.sst-overlay-visible { opacity: 1; }
+.cyclone-marker-shell { background: transparent; border: 0; }
+.cyclone-marker { position: relative; width: 52px; height: 52px; border: 1px solid var(--alert); border-radius: 50%; box-shadow: 0 0 20px color-mix(in oklab, var(--alert) 60%, transparent); animation: cyclone-pulse 2s ease-in-out infinite; }
+.cyclone-marker::before, .cyclone-marker::after { content: ""; position: absolute; background: var(--alert); }
+.cyclone-marker::before { left: 25px; top: -8px; width: 1px; height: 68px; }
+.cyclone-marker::after { top: 25px; left: -8px; height: 1px; width: 68px; }
+.cyclone-marker span { position: absolute; inset: 13px; border: 5px solid var(--alert); border-right-color: transparent; border-radius: 50%; transform: rotate(-35deg); }
+.cyclone-marker i { position: absolute; inset: 23px; border-radius: 50%; background: var(--foreground); box-shadow: 0 0 10px var(--alert); }
+
+.leaflet-tooltip.cyclone-tooltip, .leaflet-tooltip.forecast-tooltip { border: 0; border-radius: 0; box-shadow: none; background: var(--map-panel); color: var(--foreground); font-family: "IBM Plex Mono", monospace; }
+.leaflet-tooltip.cyclone-tooltip { border-left: 2px solid var(--alert); padding: 6px 9px; }
+.leaflet-tooltip.cyclone-tooltip strong { display: block; color: var(--alert); font-size: 11px; }
+.leaflet-tooltip.cyclone-tooltip span { display: block; margin-top: 2px; color: var(--muted-foreground); font-size: 8px; }
+.leaflet-tooltip.forecast-tooltip { background: transparent; color: var(--alert); font-size: 7px; padding: 0 2px; }
+.leaflet-tooltip-left::before, .leaflet-tooltip-right::before { display: none; }
+
+@keyframes cyclone-pulse { 50% { box-shadow: 0 0 32px color-mix(in oklab, var(--alert) 80%, transparent); transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-marker, .animate-pulse { animation: none !important; }
 }
