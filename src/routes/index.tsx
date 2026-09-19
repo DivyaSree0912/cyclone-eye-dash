@@ -16,6 +16,43 @@ import { Button } from "@/components/ui/button";
 
 const CycloneMap = lazy(() => import("@/components/CycloneMap"));
 
+type ForecastPoint = {
+  lat: number;
+  lon: number;
+  wind: number;
+  time: string;
+};
+
+type CycloneData = {
+  system_name: string;
+  current_lat: number;
+  current_lon: number;
+  current_wind_knots: number;
+  imd_classification: string;
+  forecast_path: ForecastPoint[];
+};
+
+const mockCycloneData: CycloneData = {
+  system_name: "Super Cyclone Amphan",
+  current_lat: 15.0,
+  current_lon: 86.6,
+  current_wind_knots: 115,
+  imd_classification: "Extremely Severe Cyclonic Storm (ESCS)",
+  forecast_path: [
+    { lat: 16.5, lon: 86.9, wind: 120, time: "+12h" },
+    { lat: 18.2, lon: 87.3, wind: 100, time: "+24h" },
+    { lat: 20.1, lon: 87.8, wind: 85, time: "+36h" },
+  ],
+};
+
+// Plausible observed track leading to the current position from the mock data.
+const historicalTrack: [number, number][] = [
+  [11.8, 85.6],
+  [13.0, 85.9],
+  [14.1, 86.3],
+  [15.0, 86.6],
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -39,6 +76,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [showSst, setShowSst] = useState(false);
   const [showPredictedTrack, setShowPredictedTrack] = useState(true);
+
+  const windKmh = Math.round(mockCycloneData.current_wind_knots * 1.852);
+  const center: [number, number] = [mockCycloneData.current_lat, mockCycloneData.current_lon];
 
   return (
     <main className="flex min-h-screen flex-col overflow-hidden bg-background font-sans text-foreground">
@@ -79,7 +119,15 @@ function Index() {
           <div className="relative min-h-[520px] flex-1">
             <ClientOnly fallback={<MapFallback />}>
               <Suspense fallback={<MapFallback />}>
-                <CycloneMap showSst={showSst} showPredictedTrack={showPredictedTrack} />
+                <CycloneMap
+                  center={center}
+                  showSst={showSst}
+                  showPredictedTrack={showPredictedTrack}
+                  historicalTrack={historicalTrack}
+                  forecastTrack={mockCycloneData.forecast_path}
+                  systemName={mockCycloneData.system_name}
+                  windKnots={mockCycloneData.current_wind_knots}
+                />
               </Suspense>
             </ClientOnly>
           </div>
@@ -125,7 +173,7 @@ function Index() {
 
           <div className="flex-1 overflow-auto">
             <TelemetryBlock label="Target System" icon={Crosshair} accent>
-              <div className="text-xl font-semibold text-foreground">Cyclone Amphan</div>
+              <div className="text-xl font-semibold text-foreground">{mockCycloneData.system_name}</div>
               <div className="mt-1 flex items-center gap-2 font-mono text-[10px] text-alert">
                 <AlertTriangle className="h-3 w-3" /> ACTIVE SEVERE WEATHER EVENT
               </div>
@@ -133,8 +181,8 @@ function Index() {
 
             <TelemetryBlock label="Current Coordinates" icon={Satellite}>
               <div className="grid grid-cols-2 gap-5">
-                <Metric label="LATITUDE" value="19.10° N" />
-                <Metric label="LONGITUDE" value="87.10° E" />
+                <Metric label="LATITUDE" value={`${mockCycloneData.current_lat.toFixed(2)}° N`} />
+                <Metric label="LONGITUDE" value={`${mockCycloneData.current_lon.toFixed(2)}° E`} />
               </div>
               <div className="mt-4 h-1 overflow-hidden bg-muted"><div className="h-full w-[68%] bg-cyan" /></div>
               <div className="mt-2 flex justify-between font-mono text-[9px] text-muted-foreground">
@@ -144,8 +192,8 @@ function Index() {
 
             <TelemetryBlock label="Maximum Sustained Wind (3-min avg)" icon={Wind}>
               <div className="flex items-end gap-3">
-                <span className="font-display text-5xl font-semibold text-alert">215</span>
-                <div className="pb-1 font-mono"><div className="text-sm text-alert">KM/H</div><div className="text-[9px] text-muted-foreground">116 KNOTS</div></div>
+                <span className="font-display text-5xl font-semibold text-alert">{windKmh}</span>
+                <div className="pb-1 font-mono"><div className="text-sm text-alert">KM/H</div><div className="text-[9px] text-muted-foreground">{mockCycloneData.current_wind_knots} KNOTS</div></div>
               </div>
               <div className="mt-5 grid grid-cols-10 gap-1" aria-hidden>
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((bar) => <span key={bar} className={`h-5 ${bar < 8 ? "bg-alert" : "bg-muted"}`} />)}
@@ -155,8 +203,8 @@ function Index() {
 
             <TelemetryBlock label="Current IMD Classification" icon={CloudLightning}>
               <div className="border-l-2 border-alert bg-alert/8 px-4 py-3">
-                <div className="font-display text-lg font-semibold uppercase text-alert">Super Cyclonic Storm</div>
-                <div className="mt-1 font-mono text-[9px] text-muted-foreground">CATEGORY: SuCS · CODE RED</div>
+                <div className="font-display text-lg font-semibold uppercase text-alert">{mockCycloneData.imd_classification}</div>
+                <div className="mt-1 font-mono text-[9px] text-muted-foreground">AI STATUS: ESCS · CODE RED</div>
               </div>
             </TelemetryBlock>
           </div>
@@ -189,7 +237,7 @@ function MiniMetric({ label, value }: { label: string; value: string }) {
 }
 
 function ToggleState({ active, alert = false }: { active: boolean; alert?: boolean }) {
-  return <span className={`relative h-4 w-8 shrink-0 border ${active ? alert ? "border-alert" : "border-cyan" : "border-muted-foreground"}`}><span className={`absolute top-0.5 h-2.5 w-2.5 transition-transform ${active ? `translate-x-4 ${alert ? "bg-alert" : "bg-cyan"}` : "translate-x-0.5 bg-muted-foreground"}`} /></span>;
+  return <span className={`relative h-4 w-8 border ${active ? alert ? "border-alert" : "border-cyan" : "border-muted-foreground"}`}><span className={`absolute top-0.5 h-2.5 w-2.5 transition-transform ${active ? `translate-x-4 ${alert ? "bg-alert" : "bg-cyan"}` : "translate-x-0.5 bg-muted-foreground"}`} /></span>;
 }
 
 function MapFallback() {
