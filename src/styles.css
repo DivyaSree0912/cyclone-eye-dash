@@ -102,6 +102,9 @@
   --cyan: oklch(0.82 0.14 210);
   --alert: oklch(0.65 0.24 25);
   --status: oklch(0.79 0.18 153);
+  --sst-hot: oklch(0.7 0.2 35 / 38%);
+  --sst-warm: oklch(0.72 0.18 75 / 32%);
+  --sst-core: oklch(0.65 0.18 15 / 28%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -192,7 +195,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease;
-  background: radial-gradient(ellipse at 52% 62%, oklch(0.7 0.2 35 / 38%), transparent 22%), radial-gradient(ellipse at 44% 48%, oklch(0.72 0.18 75 / 32%), transparent 30%), radial-gradient(ellipse at 68% 38%, oklch(0.65 0.18 15 / 28%), transparent 26%);
+  background: radial-gradient(ellipse at 52% 62%, var(--sst-hot), transparent 22%), radial-gradient(ellipse at 44% 48%, var(--sst-warm), transparent 30%), radial-gradient(ellipse at 68% 38%, var(--sst-core), transparent 26%);
   mix-blend-mode: screen;
 }
 

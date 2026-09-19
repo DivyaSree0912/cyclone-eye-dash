@@ -71,25 +71,25 @@ export default function CycloneMap({ showSst, showPredictedTrack }: CycloneMapPr
         <Circle
           center={[19.1, 87.1]}
           radius={255000}
-          pathOptions={{ color: "#ff3e45", weight: 1, fillColor: "#ff3e45", fillOpacity: 0.07 }}
+          pathOptions={{ color: "var(--alert)", weight: 1, fillColor: "var(--alert)", fillOpacity: 0.07 }}
           interactive={false}
         />
         <Circle
           center={[19.1, 87.1]}
           radius={125000}
-          pathOptions={{ color: "#ff3e45", weight: 1, dashArray: "4 5", fillOpacity: 0 }}
+          pathOptions={{ color: "var(--alert)", weight: 1, dashArray: "4 5", fillOpacity: 0 }}
           interactive={false}
         />
         <Polyline
           positions={observedTrack}
-          pathOptions={{ color: "#5ee7ff", weight: 2, opacity: 0.9 }}
+          pathOptions={{ color: "var(--cyan)", weight: 2, opacity: 0.9 }}
         />
         {observedTrack.slice(0, -1).map((position, index) => (
           <CircleMarker
             key={`${position[0]}-${position[1]}`}
             center={position}
             radius={index + 2}
-            pathOptions={{ color: "#5ee7ff", fillColor: "#5ee7ff", fillOpacity: 1, weight: 1 }}
+            pathOptions={{ color: "var(--cyan)", fillColor: "var(--cyan)", fillOpacity: 1, weight: 1 }}
           />
         ))}
         <Marker position={[19.1, 87.1]} icon={cycloneIcon}>
@@ -102,14 +102,14 @@ export default function CycloneMap({ showSst, showPredictedTrack }: CycloneMapPr
           <>
             <Polyline
               positions={predictedTrack}
-              pathOptions={{ color: "#ff3e45", weight: 2.5, dashArray: "8 8", opacity: 0.95 }}
+              pathOptions={{ color: "var(--alert)", weight: 2.5, dashArray: "8 8", opacity: 0.95 }}
             />
             {predictedTrack.slice(1).map((position, index) => (
               <CircleMarker
                 key={`${position[0]}-${position[1]}`}
                 center={position}
                 radius={5}
-                pathOptions={{ color: "#ff3e45", fillColor: "#08121d", fillOpacity: 1, weight: 2 }}
+                pathOptions={{ color: "var(--alert)", fillColor: "var(--map)", fillOpacity: 1, weight: 2 }}
               >
                 <Tooltip permanent direction="right" offset={[7, 0]} className="forecast-tooltip">
                   {forecastLabels[index]}

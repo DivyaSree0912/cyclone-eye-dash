@@ -1,5 +1,5 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useState, type ReactNode } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -176,7 +176,7 @@ function Status({ icon: Icon, label, value }: { icon: typeof Satellite; label: s
   return <div className="flex items-center gap-2 font-mono"><Icon className="h-3.5 w-3.5 text-status" /><div><div className="text-[8px] text-muted-foreground">{label}</div><div className="text-[10px] text-status">{value}</div></div></div>;
 }
 
-function TelemetryBlock({ label, icon: Icon, accent = false, children }: { label: string; icon: typeof Satellite; accent?: boolean; children: React.ReactNode }) {
+function TelemetryBlock({ label, icon: Icon, accent = false, children }: { label: string; icon: typeof Satellite; accent?: boolean; children: ReactNode }) {
   return <section className={`border-b border-border px-5 py-5 ${accent ? "bg-cyan/3" : ""}`}><div className="mb-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground"><Icon className="h-3.5 w-3.5 text-cyan" />{label}</div>{children}</section>;
 }
 
