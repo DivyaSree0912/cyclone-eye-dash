@@ -1,0 +1,30 @@
+# Multimodal Cyclone Prediction Architecture Template (Phase 8 Scaffolding)
+# NOTE: Dimensions and horizons are architectural templates pending approved dataset ingestion.
+
+model:
+  name: cyclone_multimodal
+  architecture:
+    # Modality Dimensions
+    track_input_dim: 4           # e.g., latitude, longitude, wind speed, central pressure
+    env_input_dim: 6             # e.g., SST, vertical shear, vorticity, relative humidity, msl, u10
+    sat_in_channels: 4           # INSAT-3D channels (e.g. VIS, TIR1, TIR2, WV)
+
+    # Embedding Dimensions
+    track_embed_dim: 64
+    env_embed_dim: 64
+    sat_embed_dim: 128
+
+    # Fusion and Temporal
+    fused_dim: 128
+    temporal_dim: 128
+    temporal_backbone: TBD       # Options to benchmark: ConvLSTM, GRU, Transformer
+
+    # Forecast Horizons
+    num_forecast_steps: 3        # e.g., +24h, +48h, +72h horizons
+    coords_per_step: 2           # latitude, longitude
+    dropout: 0.1
+
+data_placeholders:
+  sequence_length: TBD          # Number of historical 6-hourly time steps
+  spatial_patch_size: [64, 64]  # Centered satellite cropping dimensions
+  forecast_horizons_hours: [24, 48, 72]
