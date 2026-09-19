@@ -70,6 +70,7 @@
   --color-map-line: var(--map-line);
   --color-cyan: var(--cyan);
   --color-alert: var(--alert);
+  --color-forecast: var(--forecast);
   --color-status: var(--status);
 }
 

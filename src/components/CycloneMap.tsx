@@ -11,29 +11,22 @@ import {
   useMap,
 } from "react-leaflet";
 
-type CycloneMapProps = {
-  showSst: boolean;
-  showPredictedTrack: boolean;
+type ForecastPoint = {
+  lat: number;
+  lon: number;
+  wind: number;
+  time: string;
 };
 
-const observedTrack: [number, number][] = [
-  [10.2, 86.3],
-  [12.1, 86.2],
-  [14.0, 86.3],
-  [15.8, 86.6],
-  [17.4, 86.9],
-  [19.1, 87.1],
-];
-
-const predictedTrack: [number, number][] = [
-  [19.1, 87.1],
-  [20.5, 87.5],
-  [21.8, 88.0],
-  [22.8, 88.4],
-  [23.7, 88.7],
-];
-
-const forecastLabels = ["+12 HR", "+24 HR", "+48 HR", "+72 HR"];
+type CycloneMapProps = {
+  center: [number, number];
+  showSst: boolean;
+  showPredictedTrack: boolean;
+  historicalTrack: [number, number][];
+  forecastTrack: ForecastPoint[];
+  systemName: string;
+  windKnots: number;
+};
 
 const cycloneIcon = L.divIcon({
   className: "cyclone-marker-shell",
@@ -50,11 +43,21 @@ function MapReady() {
   return null;
 }
 
-export default function CycloneMap({ showSst, showPredictedTrack }: CycloneMapProps) {
+export default function CycloneMap({
+  center,
+  showSst,
+  showPredictedTrack,
+  historicalTrack,
+  forecastTrack,
+  systemName,
+  windKnots,
+}: CycloneMapProps) {
+  const forecastPath: [number, number][] = [center, ...forecastTrack.map((p) => [p.lat, p.lon] as [number, number])];
+
   return (
     <div className="relative h-full w-full overflow-hidden bg-map">
       <MapContainer
-        center={[15.5, 85.2]}
+        center={center}
         zoom={5}
         minZoom={4}
         maxZoom={9}
@@ -68,50 +71,50 @@ export default function CycloneMap({ showSst, showPredictedTrack }: CycloneMapPr
           maxZoom={19}
         />
         <Circle
-          center={[19.1, 87.1]}
+          center={center}
           radius={255000}
           pathOptions={{ color: "var(--alert)", weight: 1, fillColor: "var(--alert)", fillOpacity: 0.07 }}
           interactive={false}
         />
         <Circle
-          center={[19.1, 87.1]}
+          center={center}
           radius={125000}
           pathOptions={{ color: "var(--alert)", weight: 1, dashArray: "4 5", fillOpacity: 0 }}
           interactive={false}
         />
         <Polyline
-          positions={observedTrack}
-          pathOptions={{ color: "var(--cyan)", weight: 2, opacity: 0.9 }}
+          positions={historicalTrack}
+          pathOptions={{ color: "var(--alert)", weight: 2.5, opacity: 0.95 }}
         />
-        {observedTrack.slice(0, -1).map((position, index) => (
+        {historicalTrack.map((position, index) => (
           <CircleMarker
-            key={`${position[0]}-${position[1]}`}
+            key={`hist-${position[0]}-${position[1]}`}
             center={position}
-            radius={index + 2}
-            pathOptions={{ color: "var(--cyan)", fillColor: "var(--cyan)", fillOpacity: 1, weight: 1 }}
+            radius={index + 3}
+            pathOptions={{ color: "var(--alert)", fillColor: "var(--alert)", fillOpacity: 1, weight: 1 }}
           />
         ))}
-        <Marker position={[19.1, 87.1]} icon={cycloneIcon}>
+        <Marker position={center} icon={cycloneIcon}>
           <Tooltip permanent direction="right" offset={[24, 0]} className="cyclone-tooltip">
-            <strong>AMPHAN</strong>
-            <span>VSCS · 115 KT</span>
+            <strong>{systemName.toUpperCase()}</strong>
+            <span>{windKnots} KT</span>
           </Tooltip>
         </Marker>
         {showPredictedTrack && (
           <>
             <Polyline
-              positions={predictedTrack}
-              pathOptions={{ color: "var(--alert)", weight: 2.5, dashArray: "8 8", opacity: 0.95 }}
+              positions={forecastPath}
+              pathOptions={{ color: "var(--forecast)", weight: 2.5, dashArray: "8 8", opacity: 0.95 }}
             />
-            {predictedTrack.slice(1).map((position, index) => (
+            {forecastTrack.map((point, index) => (
               <CircleMarker
-                key={`${position[0]}-${position[1]}`}
-                center={position}
+                key={`fcst-${point.lat}-${point.lon}`}
+                center={[point.lat, point.lon]}
                 radius={5}
-                pathOptions={{ color: "var(--alert)", fillColor: "var(--map)", fillOpacity: 1, weight: 2 }}
+                pathOptions={{ color: "var(--forecast)", fillColor: "var(--map)", fillOpacity: 1, weight: 2 }}
               >
                 <Tooltip permanent direction="right" offset={[7, 0]} className="forecast-tooltip">
-                  {forecastLabels[index]}
+                  {point.time.toUpperCase()}
                 </Tooltip>
               </CircleMarker>
             ))}
@@ -126,8 +129,8 @@ export default function CycloneMap({ showSst, showPredictedTrack }: CycloneMapPr
         IMD DOPPLER COMPOSITE · 02:30 UTC
       </div>
       <div className="pointer-events-none absolute bottom-4 left-4 z-[500] font-mono text-[9px] text-muted-foreground">
-        <div className="mb-1 flex items-center gap-2"><span className="h-px w-8 bg-cyan" /> OBSERVED TRACK</div>
-        <div className="flex items-center gap-2"><span className="w-8 border-t border-dashed border-alert" /> AI FORECAST</div>
+        <div className="mb-1 flex items-center gap-2"><span className="h-px w-8 bg-alert" /> OBSERVED TRACK</div>
+        <div className="flex items-center gap-2"><span className="w-8 border-t border-dashed border-forecast" /> AI FORECAST</div>
       </div>
       <div className="pointer-events-none absolute bottom-4 right-4 z-[500] border border-map-line bg-map-panel/90 px-2 py-1 font-mono text-[9px] text-muted-foreground">
         1000 KM
