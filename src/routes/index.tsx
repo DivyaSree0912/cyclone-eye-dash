@@ -47,8 +47,9 @@ const mockCycloneData: CycloneData = {
 
 // Plausible observed track leading to the current position from the mock data.
 const historicalTrack: [number, number][] = [
-  [13.4, 86.1],
-  [14.2, 86.3],
+  [11.8, 85.6],
+  [13.0, 85.9],
+  [14.1, 86.3],
   [15.0, 86.6],
 ];
 
