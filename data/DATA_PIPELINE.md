@@ -84,13 +84,84 @@ Observations are validated and rejected if any of the following conditions occur
 
 As required by the project protocol, **no synthetic or placeholder data has been fabricated**, and no external downloads were initiated.
 
-### Missing Real Files Required for Cyclone Amphan:
+---
 
-1. **IBTrACS Amphan File:**
-   - Expected Path: `data/raw/ibtracs/amphan.csv`
-   - Content: 44 6-hourly track points for Cyclone Amphan (May 2020) containing `ISO_TIME`, `LAT`, `LON`, `WMO_WIND`.
-2. **ERA5 NetCDF File:**
-   - Expected Path: `data/raw/era5/amphan_era5.nc` (or similar `.nc` file in `data/raw/era5/`)
-   - Content: NetCDF dataset covering May 16–21, 2020 over the Bay of Bengal (5°N–25°N, 80°E–95°E).
+### 6.1 INSAT-3D Imager Level-1C (ON DISK — not yet integrated into training)
 
-*Once these files are placed in their respective folders, the pipeline can be executed directly without modifying any code.*
+| Attribute | Value |
+|---|---|
+| **Source** | MOSDAC / ISRO (via approved data sharing) |
+| **Product** | 3DIMG Level-1C Asia Mercator (`L1C_ASIA_MER_V01R00`) |
+| **Event** | Cyclone Amphan (SID: 2020136N10088) |
+| **Date range** | 15 May 2020 06:00 UTC — 21 May 2020 12:00 UTC |
+| **Interval** | 30 minutes |
+| **File count** | **90 HDF5 files** |
+| **Directory** | `data/raw/insat3d/amphan/` |
+| **Filename pattern** | `3DIMG_<DDMMMYYYY>_<HHMM>_L1C_ASIA_MER_V01R00.h5` |
+| **File format** | HDF5 (h5py-readable) |
+
+#### Primary Image Channels (from real inspection of first file)
+
+| Logical name | HDF5 dataset | Shape | Dtype | Count range (slice) | Fill value | Notes |
+|---|---|---|---|---|---|---|
+| VIS | `IMG_VIS` | (1, 1616, 1618) | uint16 | 64–406 | 35552 | 0.65 µm visible; 4 km resolution |
+| SWIR | `IMG_SWIR` | (1, 1616, 1618) | uint16 | — | 35552 | 1.625 µm shortwave IR |
+| MIR | `IMG_MIR` | (1, 1616, 1618) | uint16 | — | 35552 | 3.9 µm mid-IR |
+| TIR1 | `IMG_TIR1` | (1, 1616, 1618) | uint16 | — | 35552 | 10.8 µm thermal IR |
+| TIR2 | `IMG_TIR2` | (1, 1616, 1618) | uint16 | — | 35552 | 12.0 µm thermal IR |
+| WV | `IMG_WV` | (1, 1616, 1618) | uint16 | 820–957 | 35552 | 6.9 µm water vapour |
+
+> **Note:** Shape `(1, H, W)` is the on-disk format. The processor squeezes the leading dim → `(1616, 1618)` float32 before returning.
+> Fill value `35552 (uint16)` is replaced with `np.nan` when `apply_fill=True`.
+
+#### Coordinate System (from `Projection_Information`)
+
+| Attribute | Value |
+|---|---|
+| Projection | Mercator (`grid_mapping_name: mercator`) |
+| Longitude of origin | 75.0° E |
+| Standard parallel | 17.75° N |
+| Semi-major axis | 6 378 137.0 m (WGS-84) |
+| Bounding box (lat/lon) | 45.5°N–10°S, 44.5°E–105.5°E |
+| `X` dataset | (1618,) float64, metres, range −3 234 623 m … +3 234 623 m |
+| `Y` dataset | (1616,) float64, metres, range −1 058 894 m … +5 401 854 m |
+
+#### Timestamp Encoding
+
+- **Dataset:** `time`, shape (1,), dtype float64
+- **Units attribute:** `"minutes since 2000-01-01 00:00:00"`
+- **Example:** `10 713 960.0` → 2020-05-15 06:00:00 UTC ✓
+
+#### Preprocessing status
+
+| Step | Status |
+|---|---|
+| Physical file inspection | ✅ Complete (`data/INSAT3D_INSPECTION.md`) |
+| `INSAT3DProcessor` class | ✅ Implemented (`ml/data/insat3d_processor.py`) |
+| Unit + real-data tests | ✅ 41/41 passed |
+| Satellite encoder CNN | ⏳ Architecture selection deferred — pending ERA5 alignment |
+| Training integration | ⏳ Deferred — awaiting IBTrACS + ERA5 data on disk |
+
+---
+
+### 6.2 IBTrACS (ON LOCAL DISK — not yet moved to project)
+
+| File | Records | Notes |
+|---|---|---|
+| `C:\Users\dadid\Downloads\ibtracs.NI.list.v04r01.csv` | 62 848 rows, 1 858 NI storms | Contains Amphan (51 rows, 44 with WMO_WIND) |
+| `C:\Users\dadid\Downloads\ibtracs.ALL.list.v04r01.csv` | 726 979 rows | Global archive 1842–2026 |
+| `C:\Users\dadid\Downloads\ibtracs.last3years.list.v04r01.csv` | 22 047 rows | Recent storms 2023–2026 |
+
+> Files are present locally but **have not been copied** into `data/raw/ibtracs/`.
+> Once placed there, the existing `IBTrACSProcessor` will run without code changes.
+
+---
+
+### 6.3 ERA5 (ABSENT)
+
+- Expected path: `data/raw/era5/`
+- Status: **Not yet downloaded.** Requires CDS API credentials and an approved CDS request.
+
+---
+
+*Once ERA5 and IBTrACS files are placed in their respective folders, the full pipeline can be executed without modifying any code.*

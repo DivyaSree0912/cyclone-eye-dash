@@ -114,11 +114,17 @@ def evaluate_model(
 
 def format_metrics_report(metrics: Dict[str, Any], split_name: str = "Evaluation") -> str:
     """Format evaluation metrics as a clean, aligned summary string."""
+    unit = metrics.get("target_unit", "knots")
+    mae  = metrics.get(f"mae_{unit}", 0.0)
+    rmse = metrics.get(f"rmse_{unit}", 0.0)
+    mse  = metrics.get(f"mse_{unit}", 0.0)
+    r2   = metrics.get("r2_score", 0.0)
+    n    = metrics.get("num_samples", 0)
     lines = [
-        f"─── {split_name} Metrics Report ({metrics.get('num_samples', 0)} samples) ───",
-        f"  MAE  : {metrics.get(f'mae_{metrics.get(\"target_unit\", \"knots\")}', 0.0):.4f} {metrics.get('target_unit', 'knots')}",
-        f"  RMSE : {metrics.get(f'rmse_{metrics.get(\"target_unit\", \"knots\")}', 0.0):.4f} {metrics.get('target_unit', 'knots')}",
-        f"  MSE  : {metrics.get(f'mse_{metrics.get(\"target_unit\", \"knots\")}', 0.0):.4f} {metrics.get('target_unit', 'knots')}^2",
-        f"  R²   : {metrics.get('r2_score', 0.0):.4f}",
+        f"─── {split_name} Metrics Report ({n} samples) ───",
+        f"  MAE  : {mae:.4f} {unit}",
+        f"  RMSE : {rmse:.4f} {unit}",
+        f"  MSE  : {mse:.4f} {unit}^2",
+        f"  R²   : {r2:.4f}",
     ]
     return "\n".join(lines)
