@@ -491,14 +491,15 @@ def build_track_features(
 
 def build_multimodal_dataset(
     ibtracs_path: Path,
-    era5_path: Path,
-    insat_dir: Path,
+    era5_path: Optional[Path] = None,
+    insat_dir: Optional[Path] = None,
     storm_id: str = "2020136N10088",
     era5_tolerance_hours: float = 3.0,
     insat_tolerance_minutes: float = 30.0,
     patch_half_size: int = DEFAULT_PATCH_HALF_SIZE,
     require_satellite: bool = False,
     require_era5: bool = True,
+    track_df: Optional[pd.DataFrame] = None,
 ) -> Tuple[List[MultimodalSample], List[RejectedSample]]:
     """Full alignment pipeline.
 
@@ -506,10 +507,11 @@ def build_multimodal_dataset(
     ----------
     ibtracs_path : Path
         IBTrACS CSV file.
-    era5_path : Path
-        ERA5 GRIB file.
-    insat_dir : Path
-        Directory containing 90 INSAT-3D HDF5 files.
+    era5_path : Optional[Path]
+        ERA5 GRIB file. If None and require_era5=False, ERA5 features are skipped.
+    insat_dir : Optional[Path]
+        Directory containing INSAT-3D HDF5 files. If None and require_satellite=False,
+        satellite extraction is skipped.
     storm_id : str
         IBTrACS storm SID.
     era5_tolerance_hours : float
@@ -522,6 +524,8 @@ def build_multimodal_dataset(
         If True, observations with no INSAT match are rejected.
     require_era5 : bool
         If True, observations with no ERA5 match are rejected.
+    track_df : Optional[pd.DataFrame]
+        Preloaded track observations dataframe. If None, loaded via load_ibtracs_amphan.
 
     Returns
     -------
@@ -529,18 +533,31 @@ def build_multimodal_dataset(
     rejected : list of RejectedSample
     """
     print("[1/5] Loading IBTrACS data...")
-    track_df = load_ibtracs_amphan(ibtracs_path, storm_id)
+    if track_df is None:
+        track_df = load_ibtracs_amphan(ibtracs_path, storm_id)
     print(f"      {len(track_df)} observations for storm {storm_id}")
 
     print("[2/5] Loading ERA5 GRIB...")
-    era5 = load_era5_grib(era5_path)
-    print(f"      ERA5 variables: {list(era5.data_vars)}")
-    era5_times = pd.to_datetime(era5.coords["time"].values).tz_localize("UTC")
-    print(f"      ERA5 time range: {era5_times[0]} to {era5_times[-1]} ({len(era5_times)} slices)")
+    era5 = None
+    if era5_path is not None and Path(era5_path).exists():
+        era5 = load_era5_grib(era5_path)
+        print(f"      ERA5 variables: {list(era5.data_vars)}")
+        era5_times = pd.to_datetime(era5.coords["time"].values).tz_localize("UTC")
+        print(f"      ERA5 time range: {era5_times[0]} to {era5_times[-1]} ({len(era5_times)} slices)")
+    elif require_era5:
+        raise FileNotFoundError(f"ERA5 file required but not found: {era5_path}")
+    else:
+        print("      No ERA5 file provided; proceeding without ERA5 features.")
 
     print("[3/5] Cataloguing INSAT-3D files...")
-    catalogue = catalogue_insat3d_files(insat_dir)
-    print(f"      Found {len(catalogue)} INSAT-3D files")
+    catalogue = {}
+    if insat_dir is not None and Path(insat_dir).exists():
+        catalogue = catalogue_insat3d_files(insat_dir)
+        print(f"      Found {len(catalogue)} INSAT-3D files")
+    elif require_satellite:
+        raise FileNotFoundError(f"INSAT directory required but not found: {insat_dir}")
+    else:
+        print("      No INSAT directory provided; proceeding without satellite features.")
 
     samples: List[MultimodalSample] = []
     rejected: List[RejectedSample] = []
@@ -569,20 +586,23 @@ def build_multimodal_dataset(
 
         # ── ERA5 features ──────────────────────────────────────────────────
         env_features: Optional[EnvironmentFeatures] = None
-        if in_era5:
+        if in_era5 and era5 is not None:
             env_features, era5_reject = extract_era5_features(
                 era5, obs_time, lat, lon, tolerance_hours=era5_tolerance_hours
             )
             if env_features is None and require_era5:
                 _reject(f"ERA5: {era5_reject}")
                 continue
+        elif require_era5:
+            _reject("ERA5 dataset not provided or observation outside ERA5 domain")
+            continue
 
         # ── INSAT-3D match ─────────────────────────────────────────────────
         sat_features: Optional[SatelliteFeatures] = None
         insat_path_matched: Optional[Path] = None
         insat_time_matched: Optional[datetime] = None
 
-        if in_insat:
+        if in_insat and len(catalogue) > 0:
             insat_path_matched, insat_time_matched, insat_reject = find_insat3d_file(
                 catalogue, obs_time, tolerance_minutes=insat_tolerance_minutes
             )
@@ -590,13 +610,15 @@ def build_multimodal_dataset(
                 sat_features, sat_reject = extract_satellite_features(
                     insat_path_matched, lat, lon, patch_half_size=patch_half_size
                 )
-                if sat_features is None:
-                    if require_satellite:
-                        _reject(f"Satellite: {sat_reject}")
-                        continue
+                if sat_features is None and require_satellite:
+                    _reject(f"Satellite: {sat_reject}")
+                    continue
             elif require_satellite:
                 _reject(f"INSAT-3D: {insat_reject}")
                 continue
+        elif require_satellite:
+            _reject("INSAT-3D catalogue empty or observation outside coverage")
+            continue
 
         # ── Track features ─────────────────────────────────────────────────
         prev_row = track_df.iloc[int(i) - 1] if i > 0 else None

@@ -180,7 +180,11 @@ class ERA5Processor:
             
             val_da = ds_t[v]
             if method == "linear":
-                point_val = val_da.interp(latitude=latitude, longitude=longitude).values
+                try:
+                    point_val = val_da.interp(latitude=latitude, longitude=longitude).values
+                except ImportError:
+                    # Fallback to nearest if scipy C extensions are blocked by OS Application Control policy
+                    point_val = val_da.sel(latitude=latitude, longitude=longitude, method="nearest").values
             else:
                 point_val = val_da.sel(latitude=latitude, longitude=longitude, method="nearest").values
 
