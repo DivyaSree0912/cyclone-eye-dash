@@ -44,5 +44,42 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3000",
     ]
 
+    # ── Live Data Ingestion (Phase 12B) ──────────────────────────────────────
+    # Master switch for the live data ingestion layer.
+    live_data_enabled: bool = Field(
+        default=True,
+        alias="LIVE_DATA_ENABLED",
+        description="Enable/disable the entire live data ingestion layer.",
+    )
+    # IMD/RSMC New Delhi public advisory adapter
+    imd_rsmc_enabled: bool = Field(
+        default=True,
+        alias="IMD_RSMC_ENABLED",
+        description="Enable/disable the IMD/RSMC cyclone bulletin adapter.",
+    )
+    # NWP environmental data adapter
+    nwp_enabled: bool = Field(
+        default=True,
+        alias="NWP_ENABLED",
+        description="Enable/disable the NWP environmental data adapter.",
+    )
+    nwp_provider: str = Field(
+        default="noaa_gfs",
+        alias="NWP_PROVIDER",
+        description="NWP data provider. Currently only 'noaa_gfs' is implemented.",
+    )
+    # Cache TTL in seconds (default 30 minutes)
+    live_cache_ttl_seconds: int = Field(
+        default=1800,
+        alias="LIVE_CACHE_TTL_SECONDS",
+        description="In-memory cache TTL for live data responses, in seconds.",
+    )
+    # HTTP request timeout for upstream live data sources
+    live_request_timeout_seconds: int = Field(
+        default=30,
+        alias="LIVE_REQUEST_TIMEOUT_SECONDS",
+        description="HTTP request timeout for live upstream data sources, in seconds.",
+    )
+
 
 settings = Settings()
