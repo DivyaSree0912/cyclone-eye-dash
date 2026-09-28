@@ -188,7 +188,7 @@ function Index() {
                     onClick={() => setShowPredictedTrack((c) => !c)}
                   >
                     <Activity className="h-4 w-4 mr-2" />
-                    <span className="flex-1 text-left">AI Track Analysis (Demo)</span>
+                    <span className="flex-1 text-left">Demo / Historical Track Visualization</span>
                     <ToggleState active={showPredictedTrack} alert />
                   </Button>
                 </div>

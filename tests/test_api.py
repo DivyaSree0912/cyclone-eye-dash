@@ -14,7 +14,7 @@ def client() -> TestClient:
 
 
 def test_health_endpoint(client: TestClient):
-    """GET /health must return status ok, service identity, and model_loaded=False when no checkpoint exists."""
+    """GET /health must return status ok, service identity, and current model_loaded state."""
     response = client.get("/health")
     assert response.status_code == 200
 
@@ -23,12 +23,37 @@ def test_health_endpoint(client: TestClient):
     assert data["service"] == "moes-cyclone-ai-predictor"
     assert "version" in data
     assert "timestamp_utc" in data
-    # Real weights are not present in the repo, so model_loaded must be False
-    assert data["model_loaded"] is False
+    assert data["model_loaded"] is True
 
 
-def test_prediction_endpoint_model_not_loaded(client: TestClient):
+def test_prediction_endpoint_with_model_loaded(client: TestClient):
+    """POST /api/predict must execute real model inference and return 200 when checkpoint is loaded."""
+    payload = {
+        "storm_id": "AMPHAN_2020",
+        "current_observation": {
+            "latitude": 15.0,
+            "longitude": 86.6,
+            "wind_knots": 115.0,
+            "timestamp": "2020-05-18T00:00:00Z",
+        },
+        "forecast_lead_hours": [12, 24, 36],
+    }
+
+    response = client.post("/api/predict", json=payload)
+    assert response.status_code == 200
+    res = response.json()
+    assert res["storm_id"] == "AMPHAN_2020"
+    assert res["model_version"] == "baseline_ffn_2_16_8_1"
+    assert len(res["forecast"]) == 3
+    for fc in res["forecast"]:
+        assert fc["predicted_wind_knots"] > 0.0
+
+
+def test_prediction_endpoint_model_not_loaded(client: TestClient, monkeypatch):
     """POST /api/predict must return HTTP 503 without fake predictions when model is not loaded."""
+    from backend.services.prediction_service import prediction_service
+    monkeypatch.setattr(prediction_service, "_is_loaded", False)
+
     payload = {
         "storm_id": "AMPHAN_2020",
         "current_observation": {

@@ -73,9 +73,9 @@ export function CommandHeader({ onOpenIntro }: CommandHeaderProps) {
           <span className="text-[9px] uppercase text-muted-foreground">STATUS:</span>
           <span className="text-[9px] font-semibold text-status">
             {isModelReady
-              ? "MODEL READY"
+              ? "BASELINE FFN LOADED · REAL INFERENCE"
               : isBackendOnline
-              ? "ANALYSIS MODE"
+              ? "BACKEND ONLINE · STANDBY"
               : "ANALYSIS MODE"}
           </span>
         </div>
@@ -83,13 +83,13 @@ export function CommandHeader({ onOpenIntro }: CommandHeaderProps) {
         {/* Model Spec Badge */}
         <div className="hidden lg:flex items-center gap-1.5 border border-border/70 bg-panel px-2.5 py-1 text-[9px]">
           <span className="text-muted-foreground">MODEL:</span>
-          <span className="font-semibold text-cyan">MULTIMODAL V1</span>
+          <span className="font-semibold text-cyan">BASELINE FFN (233 PARAMS)</span>
         </div>
 
         {/* Data Inputs Badge */}
         <div className="hidden 2xl:flex items-center gap-1.5 border border-border/70 bg-panel px-2.5 py-1 text-[9px]">
           <span className="text-muted-foreground">DATA:</span>
-          <span className="text-foreground">IBTrACS + ERA5 + INSAT-3D</span>
+          <span className="text-foreground">IBTrACS (HISTORICAL) · ERA5 · INSAT-3D ARCHIVE</span>
         </div>
 
         {/* Live UTC Clock */}

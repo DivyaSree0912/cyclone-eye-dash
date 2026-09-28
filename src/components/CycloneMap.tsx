@@ -114,7 +114,7 @@ export default function CycloneMap({
                 pathOptions={{ color: "var(--forecast)", fillColor: "var(--map)", fillOpacity: 1, weight: 2 }}
               >
                 <Tooltip permanent direction="right" offset={[7, 0]} className="forecast-tooltip">
-                  {point.time.toUpperCase()}
+                  {point.time.toUpperCase()} (DEMO)
                 </Tooltip>
               </CircleMarker>
             ))}
@@ -130,7 +130,7 @@ export default function CycloneMap({
       </div>
       <div className="pointer-events-none absolute bottom-4 left-4 z-[500] font-mono text-[9px] text-muted-foreground">
         <div className="mb-1 flex items-center gap-2"><span className="h-px w-8 bg-alert" /> OBSERVED TRACK</div>
-        <div className="flex items-center gap-2"><span className="w-8 border-t border-dashed border-forecast" /> AI FORECAST</div>
+        <div className="flex items-center gap-2"><span className="w-8 border-t border-dashed border-forecast" /> DEMO / HISTORICAL VISUALIZATION</div>
       </div>
       <div className="pointer-events-none absolute bottom-4 right-4 z-[500] border border-map-line bg-map-panel/90 px-2 py-1 font-mono text-[9px] text-muted-foreground">
         1000 KM

@@ -92,7 +92,7 @@ export function BottomAnalyticsDrawer() {
         {/* Tab Navigation Buttons */}
         <div className="flex items-center gap-1 overflow-x-auto text-[10px]">
           {[
-            { id: "track", label: "TRACK FORECAST", icon: Navigation },
+            { id: "track", label: "DEMO WAYPOINTS", icon: Navigation },
             { id: "intensity", label: "INTENSITY TREND", icon: Wind },
             { id: "sst", label: "SST PROFILE", icon: ThermometerSun },
             { id: "atmosphere", label: "ATMOSPHERE", icon: CloudRain },
@@ -239,14 +239,14 @@ export function BottomAnalyticsDrawer() {
           {activeTab === "track" && (
             <div className="flex h-full flex-col overflow-y-auto">
               <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-2">
-                <span>Multi-Horizon Forecast Trajectory Waypoints</span>
-                <span className="text-foreground font-semibold">MODEL CONE: ANALYSIS MODE</span>
+                <span>Multi-Horizon Reference Waypoints (Historical Demo)</span>
+                <span className="text-cyan font-semibold">DEMO / HISTORICAL VISUALIZATION</span>
               </div>
               <table className="w-full text-left text-[11px] border border-border/70">
                 <thead className="bg-[#091524] text-muted-foreground text-[10px]">
                   <tr>
                     <th className="p-2">HORIZON</th>
-                    <th className="p-2">PROJECTED LAT / LON</th>
+                    <th className="p-2">REFERENCE LAT / LON</th>
                     <th className="p-2">WIND (KM/H)</th>
                     <th className="p-2">PRESSURE</th>
                     <th className="p-2">STATUS</th>
@@ -259,7 +259,7 @@ export function BottomAnalyticsDrawer() {
                     <td className="p-2">18.20°N, 87.40°E</td>
                     <td className="p-2 text-alert">195 km/h</td>
                     <td className="p-2">940 hPa</td>
-                    <td className="p-2 text-cyan font-semibold">AVAILABLE</td>
+                    <td className="p-2 text-cyan font-semibold">HISTORICAL DEMO</td>
                     <td className="p-2">North Bay of Bengal</td>
                   </tr>
                   <tr className="hover:bg-accent/40">
@@ -267,7 +267,7 @@ export function BottomAnalyticsDrawer() {
                     <td className="p-2">21.80°N, 88.30°E</td>
                     <td className="p-2 text-alert">157 km/h</td>
                     <td className="p-2">965 hPa</td>
-                    <td className="p-2 text-cyan font-semibold">AVAILABLE</td>
+                    <td className="p-2 text-cyan font-semibold">HISTORICAL DEMO</td>
                     <td className="p-2">Sundarbans / West Bengal Landfall</td>
                   </tr>
                   <tr className="hover:bg-accent/40">
@@ -275,11 +275,15 @@ export function BottomAnalyticsDrawer() {
                     <td className="p-2">25.10°N, 89.60°E</td>
                     <td className="p-2 text-forecast">83 km/h</td>
                     <td className="p-2">988 hPa</td>
-                    <td className="p-2 text-cyan font-semibold">AVAILABLE</td>
+                    <td className="p-2 text-cyan font-semibold">HISTORICAL DEMO</td>
                     <td className="p-2">Inland Dissipation (Bangladesh)</td>
                   </tr>
                 </tbody>
               </table>
+              <div className="mt-2 text-[9px] text-muted-foreground">
+                <span className="text-amber-300 font-bold">SCIENTIFIC NOTE: </span>
+                Current baseline predicts intensity from storm position; future track forecasting is not yet enabled.
+              </div>
             </div>
           )}
         </div>

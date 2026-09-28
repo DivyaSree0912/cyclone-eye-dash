@@ -41,7 +41,7 @@ interface CommandSidebarProps {
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Globe2; badge?: string }> = [
   { id: "overview", label: "Overview", icon: Globe2 },
   { id: "monitoring", label: "Monitoring", icon: Radio, badge: "ANALYSIS" },
-  { id: "track", label: "Track Forecast", icon: Navigation },
+  { id: "track", label: "Cyclone Track", icon: Navigation },
   { id: "intensity", label: "Intensity", icon: Wind },
   { id: "environment", label: "Environment", icon: Layers },
   { id: "satellite", label: "Satellite", icon: Satellite, badge: "READY" },
