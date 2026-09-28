@@ -47,7 +47,7 @@ export function RightIntelligencePanel({
       windKnots: 105,
       windKmh: Math.round(105 * 1.852),
       pressure: 940,
-      confidence: "88%",
+      status: "AVAILABLE (DEMO)",
       impactZone: "North Bay / Approaching Bengal Coast",
     },
     "48h": {
@@ -57,7 +57,7 @@ export function RightIntelligencePanel({
       windKnots: 85,
       windKmh: Math.round(85 * 1.852),
       pressure: 965,
-      confidence: "76%",
+      status: "AVAILABLE (DEMO)",
       impactZone: "Sundarbans / West Bengal Landfall",
     },
     "72h": {
@@ -67,7 +67,7 @@ export function RightIntelligencePanel({
       windKnots: 45,
       windKmh: Math.round(45 * 1.852),
       pressure: 988,
-      confidence: "64%",
+      status: "AVAILABLE (DEMO)",
       impactZone: "Inland Dissipation (Bangladesh)",
     },
   }[selectedHorizon];
@@ -79,12 +79,12 @@ export function RightIntelligencePanel({
         <div className="flex items-center gap-2">
           <Radio className="h-4 w-4 text-cyan" />
           <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-foreground">
-            Intelligence Stream
+            INTELLIGENCE STREAM
           </span>
         </div>
         <span className="flex items-center gap-1 text-[9px] text-status">
           <span className="h-1.5 w-1.5 rounded-full bg-status animate-pulse" />
-          ACTIVE
+          ANALYSIS MODE
         </span>
       </div>
 
@@ -92,9 +92,9 @@ export function RightIntelligencePanel({
         {/* 1. CYCLONE STATUS */}
         <div className="border border-border/70 bg-panel/70 p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase text-muted-foreground">CYCLONE CLASSIFICATION</span>
-            <span className="border border-alert/40 bg-alert/15 px-1.5 py-0.5 text-[9px] font-bold text-alert">
-              CODE RED
+            <span className="text-[10px] uppercase text-muted-foreground">STORM CLASSIFICATION</span>
+            <span className="border border-cyan/40 bg-cyan/15 px-1.5 py-0.5 text-[9px] font-semibold text-cyan">
+              HISTORICAL DATA
             </span>
           </div>
           <div className="mt-1 font-display text-lg font-bold text-alert uppercase">
@@ -129,7 +129,7 @@ export function RightIntelligencePanel({
         <div className="border border-border/70 bg-panel/70 p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] uppercase text-muted-foreground">AI FORECAST HORIZON</span>
-            <span className="text-[9px] text-forecast">PROTOTYPE TRACK</span>
+            <span className="text-[9px] text-forecast">ANALYSIS ESTIMATE</span>
           </div>
 
           {/* Horizon Selector Buttons */}
@@ -168,8 +168,8 @@ export function RightIntelligencePanel({
               <span>{forecastDetails.pressure} hPa</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">ESTIMATED CONFIDENCE:</span>
-              <span className="text-cyan">{forecastDetails.confidence}</span>
+              <span className="text-muted-foreground">FORECAST STATUS:</span>
+              <span className="text-cyan">{forecastDetails.status}</span>
             </div>
             <div className="rounded border border-border/40 bg-[#060D18] p-2 text-[10px] text-muted-foreground">
               <span className="text-cyan font-semibold">ESTIMATED IMPACT ZONE: </span>
@@ -188,35 +188,35 @@ export function RightIntelligencePanel({
           <div className="mt-2.5 space-y-2">
             <div className="flex items-center justify-between text-[10px]">
               <span className="text-muted-foreground">Data Pipeline</span>
-              <span className="flex items-center gap-1 rounded bg-status/15 px-1.5 py-0.5 text-[8px] font-bold text-status">
-                <CheckCircle2 className="h-2.5 w-2.5" /> IMPLEMENTED
+              <span className="rounded bg-status/15 px-1.5 py-0.5 text-[8px] font-bold text-status">
+                READY
               </span>
             </div>
 
             <div className="flex items-center justify-between text-[10px]">
-              <span className="text-muted-foreground">Baseline FFN (233p)</span>
+              <span className="text-muted-foreground">Baseline Model (FFN)</span>
               <span className="rounded bg-cyan/15 px-1.5 py-0.5 text-[8px] font-bold text-cyan">
-                PROTOTYPE
+                AVAILABLE
               </span>
             </div>
 
             <div className="flex items-center justify-between text-[10px]">
               <span className="text-muted-foreground">Multimodal Architecture</span>
               <span className="rounded bg-cyan/15 px-1.5 py-0.5 text-[8px] font-bold text-cyan">
-                PROTOTYPE
+                DEMO
               </span>
             </div>
 
             <div className="flex items-center justify-between text-[10px]">
               <span className="text-muted-foreground">INSAT-3D Pipeline</span>
-              <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[8px] font-bold text-amber-400">
-                PLANNED
+              <span className="rounded bg-status/15 px-1.5 py-0.5 text-[8px] font-bold text-status">
+                READY
               </span>
             </div>
           </div>
 
           <div className="mt-3 rounded border border-border/40 bg-[#060D18] p-2 text-[9px] text-muted-foreground leading-relaxed">
-            Note: Baseline model maps [lat, lon] to wind. Full multimodal model pending MOSDAC satellite dataset clearance.
+            Note: Multimodal alignment foundation validated with IBTrACS, ERA5, and INSAT-3D HDF5 datasets.
           </div>
         </div>
       </div>

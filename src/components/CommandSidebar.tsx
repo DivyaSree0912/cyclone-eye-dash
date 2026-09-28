@@ -40,11 +40,11 @@ interface CommandSidebarProps {
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Globe2; badge?: string }> = [
   { id: "overview", label: "Overview", icon: Globe2 },
-  { id: "monitoring", label: "Live Monitoring", icon: Radio, badge: "LIVE" },
-  { id: "track", label: "Cyclone Track", icon: Navigation },
-  { id: "intensity", label: "Intensity Analysis", icon: Wind },
-  { id: "environment", label: "Environmental Data", icon: Layers },
-  { id: "satellite", label: "Satellite Analysis", icon: Satellite, badge: "PENDING" },
+  { id: "monitoring", label: "Monitoring", icon: Radio, badge: "ANALYSIS" },
+  { id: "track", label: "Track Forecast", icon: Navigation },
+  { id: "intensity", label: "Intensity", icon: Wind },
+  { id: "environment", label: "Environment", icon: Layers },
+  { id: "satellite", label: "Satellite", icon: Satellite, badge: "READY" },
   { id: "ai_prediction", label: "AI Prediction", icon: BrainCircuit },
   { id: "explainability", label: "Explainability", icon: Eye, badge: "XAI" },
   { id: "historical", label: "Historical Storms", icon: FileClock },
@@ -75,11 +75,11 @@ export function CommandSidebar({
           </div>
           {!isCollapsed && (
             <div className="min-w-0">
-              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-                MoES · SIH26070
-              </div>
               <div className="truncate font-display text-sm font-bold uppercase tracking-wider text-foreground">
-                Cyclone <span className="text-cyan">AI</span>
+                CYCLONE <span className="text-cyan">AI</span>
+              </div>
+              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                COMMAND CENTER
               </div>
             </div>
           )}
@@ -109,10 +109,10 @@ export function CommandSidebar({
                   {item.badge && (
                     <span
                       className={`ml-1.5 rounded px-1 py-0.2 text-[8px] uppercase tracking-wider ${
-                        item.badge === "LIVE"
+                        item.badge === "ACTIVE"
                           ? "bg-status/20 text-status"
-                          : item.badge === "PENDING"
-                          ? "bg-amber-500/20 text-amber-400"
+                          : item.badge === "READY"
+                          ? "bg-cyan/20 text-cyan"
                           : "bg-cyan/20 text-cyan"
                       }`}
                     >
@@ -134,11 +134,11 @@ export function CommandSidebar({
               <span className="text-muted-foreground">SYSTEM STATUS</span>
               <span className="flex items-center gap-1 text-status">
                 <span className="h-1.5 w-1.5 rounded-full bg-status animate-pulse" />
-                ONLINE
+                ACTIVE
               </span>
             </div>
             <div className="mt-1 text-[9px] text-muted-foreground">
-              MODE: <span className="text-cyan">AI PIPELINE READY</span>
+              MODE: <span className="text-cyan">ANALYSIS MODE</span>
             </div>
           </div>
         )}

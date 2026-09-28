@@ -77,9 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MoES Cyclone AI Predictor" },
-      { name: "description", content: "AI-assisted cyclone tracking and forecast telemetry." },
-      { name: "author", content: "Ministry of Earth Sciences" },
+      { title: "Cyclone AI | AI-Powered Tropical Cyclone Intelligence" },
+      { name: "description", content: "AI-powered tropical cyclone intelligence and forecast telemetry." },
+      { name: "author", content: "Cyclone AI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

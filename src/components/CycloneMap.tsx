@@ -126,7 +126,7 @@ export default function CycloneMap({
       <div className="map-grid" aria-hidden />
       <div className="pointer-events-none absolute left-4 top-4 z-[500] border border-map-line bg-map-panel/90 px-3 py-2 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
         <span className="mr-2 inline-block h-1.5 w-1.5 bg-status animate-pulse" />
-        IMD DOPPLER COMPOSITE · 02:30 UTC
+        SATELLITE COMPOSITE · ANALYSIS OVERLAY
       </div>
       <div className="pointer-events-none absolute bottom-4 left-4 z-[500] font-mono text-[9px] text-muted-foreground">
         <div className="mb-1 flex items-center gap-2"><span className="h-px w-8 bg-alert" /> OBSERVED TRACK</div>

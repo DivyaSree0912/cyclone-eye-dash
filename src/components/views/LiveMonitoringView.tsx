@@ -6,16 +6,16 @@ export function LiveMonitoringView() {
       {/* View Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-4">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-alert">
-            Operational Disaster Risk Stream
+          <div className="text-[10px] uppercase tracking-[0.2em] text-cyan">
+            Disaster Risk Analysis Stream
           </div>
           <h2 className="font-display text-2xl font-bold uppercase tracking-wider text-foreground">
-            Live Coastal Monitoring & Early Warning
+            Coastal Impact &amp; Risk Assessment
           </h2>
         </div>
         <div className="flex items-center gap-2 border border-alert/40 bg-alert/10 px-3 py-1.5 text-xs text-alert font-bold">
           <ShieldAlert className="h-4 w-4" />
-          <span>IMD BULLETIN #18 · CODE RED</span>
+          <span>COASTAL ADVISORY · CODE RED</span>
         </div>
       </div>
 

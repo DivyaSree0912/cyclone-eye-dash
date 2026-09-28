@@ -48,7 +48,7 @@ export function ExplainabilityView() {
             <div className="text-center text-muted-foreground">
               <Eye className="mx-auto h-8 w-8 text-cyan/50 mb-2" />
               <div className="text-xs font-semibold text-foreground">GRAD-CAM HEATMAP OVERLAY</div>
-              <div className="text-[10px] mt-1 text-cyan">Pending trained CNN weights (Phase 9)</div>
+              <div className="text-[10px] mt-1 text-cyan">Pending trained multimodal weights</div>
             </div>
           </div>
         </div>

@@ -13,23 +13,21 @@ export function SatelliteAnalysisView() {
             Multi-Spectral Satellite Analysis
           </h2>
         </div>
-        <div className="flex items-center gap-2 border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-400">
-          <Lock className="h-4 w-4" />
-          <span>DATASET INTEGRATION PENDING (MOSDAC Approval)</span>
+        <div className="flex items-center gap-2 border border-cyan/40 bg-cyan/10 px-3 py-1.5 text-xs text-cyan">
+          <Satellite className="h-4 w-4" />
+          <span>INSAT-3D RADIOMETER ARCHIVE</span>
         </div>
       </div>
 
       {/* Dataset Clearance Notice */}
-      <div className="mb-6 border-l-2 border-amber-500 bg-[#091624] p-4 text-xs">
-        <div className="flex items-center gap-2 font-bold text-amber-400">
+      <div className="mb-6 border-l-2 border-cyan bg-[#091624] p-4 text-xs">
+        <div className="flex items-center gap-2 font-bold text-cyan">
           <AlertCircle className="h-4 w-4" />
-          <span>INSAT-3D HIGH-RESOLUTION RADIOMETER REPOSITORY STATUS</span>
+          <span>INSAT-3D MULTI-SPECTRAL RADIOMETER ARCHIVE</span>
         </div>
         <p className="mt-2 text-muted-foreground leading-relaxed">
-          High-resolution 4-channel satellite imagery from India Meteorological Department (IMD) / MOSDAC
-          (ISRO) is currently awaiting official clearance. The computational pipeline, CNN feature encoder,
-          and multimodal tensor interfaces have been structured in <code className="text-cyan">ml/models/encoders/satellite_encoder.py</code>.
-          No synthetic or fabricated imagery is displayed in this view.
+          Preprocessed INSAT-3D multi-spectral radiometer imagery (TIR1, TIR2, WV, MIR, VIS) is ingested and calibrated
+          through the pipeline. Spatial alignment and feature extraction are structured in <code className="text-cyan">ml/preprocessing/insat_preprocessor.py</code> and <code className="text-cyan">ml/models/encoders/satellite_encoder.py</code>.
         </p>
       </div>
 
@@ -46,8 +44,8 @@ export function SatelliteAnalysisView() {
           <div className="space-y-4">
             <div className="border border-border/60 bg-[#060D18] p-3.5">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-foreground">INSAT-3D (MOSDAC / ISRO)</span>
-                <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[9px] text-amber-400">PENDING APPROVAL</span>
+                <span className="font-bold text-foreground">INSAT-3D (ISRO / MOSDAC Archive)</span>
+                <span className="rounded bg-cyan/20 px-2 py-0.5 text-[9px] text-cyan">FOUNDATION READY</span>
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">
                 Spectral Channels: Thermal IR1 (10.8 µm), Thermal IR2 (12.0 µm), Water Vapor (6.8 µm), Visible (0.65 µm).

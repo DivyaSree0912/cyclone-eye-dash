@@ -20,7 +20,7 @@ export function AIPredictionView() {
             Target Multimodal Inference Flow
           </span>
           <span className="border border-cyan/40 bg-cyan/10 px-2 py-0.5 text-[10px] text-cyan">
-            PHASE 8 SCAFFOLDED
+            PIPELINE SPECIFICATION
           </span>
         </div>
 
@@ -106,7 +106,7 @@ export function AIPredictionView() {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Status:</span>
-              <span className="text-cyan font-semibold">Scaffolded & Tested</span>
+              <span className="text-cyan font-semibold">Model Architecture Ready</span>
             </div>
           </div>
         </div>

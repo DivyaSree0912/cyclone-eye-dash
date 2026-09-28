@@ -43,7 +43,7 @@ type CycloneData = {
 };
 
 const mockCycloneData: CycloneData = {
-  system_name: "Super Cyclone Amphan",
+  system_name: "Selected Storm",
   current_lat: 15.0,
   current_lon: 86.6,
   current_wind_knots: 115,
@@ -66,15 +66,15 @@ const historicalTrack: [number, number][] = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MoES Cyclone AI Predictor | Meteorological Command Center" },
+      { title: "Cyclone AI | AI-Powered Tropical Cyclone Intelligence" },
       {
         name: "description",
-        content: "Operational AI-assisted cyclone tracking, intensity prediction, and satellite telemetry for the North Indian Ocean.",
+        content: "AI-powered tropical cyclone tracking, intensity prediction, and satellite telemetry for the North Indian Ocean.",
       },
-      { property: "og:title", content: "MoES Cyclone AI Predictor" },
+      { property: "og:title", content: "Cyclone AI | Meteorological Command Center" },
       {
         property: "og:description",
-        content: "Meteorological command center for tropical cyclone tracking and prediction in the Bay of Bengal.",
+        content: "AI-powered command center for tropical cyclone tracking and prediction in the North Indian Ocean.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -126,10 +126,10 @@ function Index() {
                 <div className="flex flex-wrap items-center justify-between border-b border-border bg-[#081220] px-4 py-2 font-mono text-xs">
                   <div className="flex items-center gap-3">
                     <span className="font-display font-bold uppercase text-alert">
-                      {mockCycloneData.system_name}
+                      CYCLONE MONITORING · SELECTED STORM
                     </span>
-                    <span className="border border-border/80 bg-panel px-2 py-0.5 text-[9px] text-muted-foreground uppercase">
-                      PROTOTYPE VISUALIZATION
+                    <span className="border border-cyan/40 bg-cyan/10 px-2 py-0.5 text-[9px] text-cyan uppercase font-semibold">
+                      HISTORICAL DATA
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-4 text-[10px] text-muted-foreground sm:text-[11px]">
@@ -188,7 +188,7 @@ function Index() {
                     onClick={() => setShowPredictedTrack((c) => !c)}
                   >
                     <Activity className="h-4 w-4 mr-2" />
-                    <span className="flex-1 text-left">AI Predicted Track (72hr)</span>
+                    <span className="flex-1 text-left">AI Track Analysis (Demo)</span>
                     <ToggleState active={showPredictedTrack} alert />
                   </Button>
                 </div>

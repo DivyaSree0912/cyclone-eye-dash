@@ -37,7 +37,7 @@ export function CycloneTrackView() {
       <div className="border border-border bg-panel p-5">
         <div className="mb-4 flex items-center justify-between border-b border-border pb-2">
           <span className="font-display font-semibold uppercase tracking-wider text-foreground">
-            Historical 6-Hourly Observations (Super Cyclone Amphan)
+            Track Observations (Selected Storm)
           </span>
           <FileSpreadsheet className="h-4 w-4 text-cyan" />
         </div>

@@ -1,6 +1,6 @@
 /**
  * TypeScript API contracts matching backend/schemas/prediction.py
- * for the MoES Cyclone AI Predictor.
+ * for Cyclone AI - AI-Powered Tropical Cyclone Intelligence.
  */
 
 export interface HealthResponse {

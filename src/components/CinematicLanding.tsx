@@ -144,58 +144,65 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(3,7,14,0.85)_100%)]" />
 
       {/* Top Banner */}
-      <header className="relative z-10 flex w-full items-center justify-between border-b border-cyan/15 bg-[#07111E]/70 px-6 py-4 backdrop-blur-md">
+      <header className="relative z-10 flex w-full items-center justify-between border-b border-cyan/15 bg-[#07111E]/80 px-6 py-4 backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <div className="grid h-9 w-9 place-items-center border border-cyan/40 bg-cyan/10">
-            <CloudLightning className="h-4 w-4 text-cyan" />
+          <div className="grid h-10 w-10 place-items-center border border-cyan/50 bg-cyan/10">
+            <CloudLightning className="h-5 w-5 text-cyan" />
           </div>
           <div>
-            <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-cyan">
-              Ministry of Earth Sciences · Government of India
+            <div className="font-display text-base font-bold tracking-wider text-foreground">
+              CYCLONE <span className="text-cyan">AI</span>
             </div>
-            <div className="font-display text-sm font-semibold tracking-wider text-foreground">
-              NATIONAL CYCLONE DISASTER MANAGEMENT INITIATIVE
+            <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan/90">
+              AI-Powered Tropical Cyclone Intelligence
             </div>
           </div>
         </div>
 
-        <div className="hidden items-center gap-6 font-mono text-[11px] sm:flex">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Radio className="h-3.5 w-3.5 text-status animate-pulse" />
-            <span>RADAR COMPOSITE: ACTIVE</span>
-          </div>
-          <div className="border-l border-border/60 pl-4 text-muted-foreground">
-            BAY OF BENGAL · NIO BASIN
-          </div>
+        <div className="hidden items-center gap-2 font-mono text-[11px] sm:flex text-muted-foreground">
+          <span className="border border-border/80 bg-panel px-3 py-1 text-foreground">
+            NORTH INDIAN OCEAN
+          </span>
+          <span className="text-cyan">/</span>
+          <span className="border border-border/80 bg-panel px-3 py-1 text-foreground">
+            BAY OF BENGAL
+          </span>
         </div>
       </header>
 
       {/* Center Cinematic Content */}
       <main className="relative z-10 my-auto flex max-w-4xl flex-col items-center px-6 text-center">
-        {/* Tactical Crosshair / Badge */}
-        <div className="mb-6 inline-flex items-center gap-2.5 border border-cyan/30 bg-cyan/8 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-cyan backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan animate-ping" />
-          SIH26070 · Operational Meteorological AI
+        {/* Badges strip */}
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+          <span className="border border-cyan/40 bg-cyan/10 px-3 py-1 text-cyan">
+            SATELLITE · ERA5 · IBTrACS
+          </span>
+          <span className="border border-cyan/40 bg-cyan/10 px-3 py-1 text-cyan">
+            DEEP LEARNING PIPELINE
+          </span>
+          <span className="border border-status/40 bg-status/10 px-3 py-1 text-status">
+            ANALYSIS MODE
+          </span>
         </div>
 
         {/* Hero Title */}
-        <h1 className="font-display text-4xl font-bold uppercase tracking-[0.14em] text-foreground sm:text-6xl md:text-7xl">
-          MoES Cyclone <span className="text-cyan">AI Predictor</span>
+        <h1 className="font-display text-3xl font-bold uppercase tracking-[0.12em] text-foreground sm:text-5xl md:text-6xl">
+          CYCLONE MONITORING &amp; <span className="text-cyan">INTELLIGENCE SYSTEM</span>
         </h1>
 
         {/* Subtitle */}
-        <p className="mt-4 font-mono text-sm uppercase tracking-[0.28em] text-cyan/90 sm:text-base md:text-lg">
-          AI-Powered Tropical Cyclone Intelligence
+        <p className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-cyan/90 sm:text-sm md:text-base">
+          Multimodal Deep Learning for Tropical Cyclone Intensity &amp; Track Prediction
         </p>
 
         {/* Mission Statement */}
-        <p className="mt-3 max-w-2xl font-sans text-sm text-muted-foreground/90 sm:text-base">
-          Multi-source satellite and weather data integration (IBTrACS, ERA5, INSAT-3D) for real-time trajectory forecasting,
+        <p className="mt-3 max-w-2xl font-sans text-xs text-muted-foreground/90 sm:text-sm">
+          Multi-source satellite and weather data integration (IBTrACS, ERA5, INSAT-3D) for trajectory forecasting,
           intensity classification, and early disaster preparedness.
         </p>
 
         {/* Primary Action Button */}
-        <div className="mt-10 flex flex-col items-center gap-4">
+        <div className="mt-8 flex flex-col items-center gap-3">
           <button
             onClick={onEnter}
             type="button"
@@ -207,29 +214,29 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
           </button>
 
           <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
-            Click to launch full operational dashboard
+            Launch operational analysis workspace
           </span>
         </div>
 
-        {/* Quick Highlights Bar */}
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 font-mono text-left">
-          <div className="border border-border/40 bg-[#07111E]/75 p-3 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">Target Storm</div>
-            <div className="mt-1 font-display text-sm font-semibold text-alert">SUPER CYCLONE AMPHAN</div>
+        {/* Bottom 4 Info Cards */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 font-mono text-left w-full">
+          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
+            <div className="text-[10px] text-muted-foreground uppercase">DATA SOURCES</div>
+            <div className="mt-1 font-display text-xs font-semibold text-cyan">IBTrACS • ERA5 • INSAT-3D</div>
           </div>
-          <div className="border border-border/40 bg-[#07111E]/75 p-3 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">Peak Intensity</div>
-            <div className="mt-1 font-display text-sm font-semibold text-foreground">213 KM/H · 925 hPa</div>
+          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
+            <div className="text-[10px] text-muted-foreground uppercase">ANALYTICS</div>
+            <div className="mt-1 font-display text-xs font-semibold text-foreground">TRACK • INTENSITY • ENVIRONMENT</div>
           </div>
-          <div className="border border-border/40 bg-[#07111E]/75 p-3 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">Multi-Modal Inputs</div>
-            <div className="mt-1 font-display text-sm font-semibold text-cyan">IBTrACS + ERA5 + INSAT-3D</div>
+          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
+            <div className="text-[10px] text-muted-foreground uppercase">AI SYSTEM</div>
+            <div className="mt-1 font-display text-xs font-semibold text-cyan">MULTIMODAL ANALYSIS</div>
           </div>
-          <div className="border border-border/40 bg-[#07111E]/75 p-3 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">System Status</div>
-            <div className="mt-1 flex items-center gap-1.5 font-display text-sm font-semibold text-status">
+          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
+            <div className="text-[10px] text-muted-foreground uppercase">SYSTEM</div>
+            <div className="mt-1 flex items-center gap-1.5 font-display text-xs font-semibold text-status">
               <span className="h-1.5 w-1.5 rounded-full bg-status animate-pulse" />
-              AI PIPELINE READY
+              ANALYSIS MODE
             </div>
           </div>
         </div>
@@ -241,9 +248,9 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
           <span>LAT 15.00°N · LON 86.60°E</span>
           <span className="hidden sm:inline">BASIN: NORTH INDIAN OCEAN</span>
         </div>
-        <div className="flex items-center gap-2">
-          <ShieldAlert className="h-3.5 w-3.5 text-alert" />
-          <span>PROTOTYPE MONITORING ENVIRONMENT</span>
+        <div className="flex items-center gap-2 text-cyan">
+          <Compass className="h-3.5 w-3.5" />
+          <span>OPERATIONAL ANALYSIS ENVIRONMENT</span>
         </div>
       </footer>
     </div>

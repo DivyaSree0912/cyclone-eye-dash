@@ -146,7 +146,7 @@ export function BottomAnalyticsDrawer() {
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                 <span>Maximum Sustained Wind Speed (km/h) & Central Pressure (hPa) Progression</span>
-                <span className="text-cyan font-semibold">AMPHAN LIFECYCLE PROFILE</span>
+                <span className="text-cyan font-semibold">STORM INTENSITY PROFILE (HISTORICAL DATA)</span>
               </div>
               <div className="mt-2 h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -218,7 +218,7 @@ export function BottomAnalyticsDrawer() {
           {activeTab === "telemetry" && (
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>Phase 3 / 7 Baseline FFN (233 params) Training & Validation Loss</span>
+                <span>Baseline Neural Network (233 params) Training & Validation Loss</span>
                 <span className="text-status">OPTIMIZER: ADAM · MSE LOSS</span>
               </div>
               <div className="mt-2 h-52 w-full">
@@ -240,7 +240,7 @@ export function BottomAnalyticsDrawer() {
             <div className="flex h-full flex-col overflow-y-auto">
               <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-2">
                 <span>Multi-Horizon Forecast Trajectory Waypoints</span>
-                <span className="text-foreground font-semibold">MODEL CONE: PROTOTYPE ESTIMATE</span>
+                <span className="text-foreground font-semibold">MODEL CONE: ANALYSIS MODE</span>
               </div>
               <table className="w-full text-left text-[11px] border border-border/70">
                 <thead className="bg-[#091524] text-muted-foreground text-[10px]">
@@ -249,7 +249,7 @@ export function BottomAnalyticsDrawer() {
                     <th className="p-2">PROJECTED LAT / LON</th>
                     <th className="p-2">WIND (KM/H)</th>
                     <th className="p-2">PRESSURE</th>
-                    <th className="p-2">CONFIDENCE</th>
+                    <th className="p-2">STATUS</th>
                     <th className="p-2">EXPECTED REGION</th>
                   </tr>
                 </thead>
@@ -259,7 +259,7 @@ export function BottomAnalyticsDrawer() {
                     <td className="p-2">18.20°N, 87.40°E</td>
                     <td className="p-2 text-alert">195 km/h</td>
                     <td className="p-2">940 hPa</td>
-                    <td className="p-2 text-status">88%</td>
+                    <td className="p-2 text-cyan font-semibold">AVAILABLE</td>
                     <td className="p-2">North Bay of Bengal</td>
                   </tr>
                   <tr className="hover:bg-accent/40">
@@ -267,7 +267,7 @@ export function BottomAnalyticsDrawer() {
                     <td className="p-2">21.80°N, 88.30°E</td>
                     <td className="p-2 text-alert">157 km/h</td>
                     <td className="p-2">965 hPa</td>
-                    <td className="p-2 text-status">76%</td>
+                    <td className="p-2 text-cyan font-semibold">AVAILABLE</td>
                     <td className="p-2">Sundarbans / West Bengal Landfall</td>
                   </tr>
                   <tr className="hover:bg-accent/40">
@@ -275,7 +275,7 @@ export function BottomAnalyticsDrawer() {
                     <td className="p-2">25.10°N, 89.60°E</td>
                     <td className="p-2 text-forecast">83 km/h</td>
                     <td className="p-2">988 hPa</td>
-                    <td className="p-2 text-status">64%</td>
+                    <td className="p-2 text-cyan font-semibold">AVAILABLE</td>
                     <td className="p-2">Inland Dissipation (Bangladesh)</td>
                   </tr>
                 </tbody>
