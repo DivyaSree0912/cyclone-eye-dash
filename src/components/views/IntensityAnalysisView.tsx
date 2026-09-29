@@ -12,49 +12,51 @@ const IMD_CATEGORIES = [
 
 export function IntensityAnalysisView() {
   return (
-    <div className="flex-1 overflow-y-auto p-6 font-mono custom-scrollbar">
+    <div className="flex-1 overflow-y-auto p-6 font-sans custom-scrollbar bg-[#F5F7FA]">
       {/* View Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-cyan">
-            Dvorak Technique & Barometric Telemetry
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+            Dvorak Technique &amp; Barometric Telemetry
           </div>
-          <h2 className="font-display text-2xl font-bold uppercase tracking-wider text-foreground">
-            Intensity Evolution & IMD Classification
+          <h2 className="text-2xl font-bold tracking-tight text-[#172033]">
+            Intensity Evolution &amp; IMD Classification
           </h2>
         </div>
-        <div className="border border-alert/40 bg-alert/10 px-3 py-1.5 text-xs text-alert">
+        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs text-[#DC2626] font-semibold font-mono">
           CURRENT: CODE RED (ESCS)
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* IMD Classification Scale */}
-        <div className="border border-border bg-panel p-5">
-          <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-            <span className="font-display font-semibold uppercase tracking-wider text-foreground">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+          <div className="mb-3.5 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+            <span className="text-sm font-bold uppercase tracking-wider text-[#172033]">
               Official IMD Cyclone Intensity Scale
             </span>
-            <ShieldAlert className="h-4 w-4 text-cyan" />
+            <ShieldAlert className="h-4 w-4 text-[#2563EB]" />
           </div>
 
           <div className="space-y-2 text-xs">
             {IMD_CATEGORIES.map((cat, idx) => (
               <div
                 key={cat.name}
-                className={`border p-2.5 ${
+                className={`rounded-lg border p-3 transition-colors ${
                   idx === 1
-                    ? "border-alert bg-alert/15 font-bold"
-                    : "border-border/50 bg-[#060D18]"
+                    ? "border-red-300 bg-red-50/60 font-semibold"
+                    : "border-[#E2E8F0] bg-[#F8FAFC]"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={idx === 1 ? "text-alert" : "text-foreground"}>{cat.name}</span>
-                  <span className="text-[10px] text-muted-foreground">{cat.windKmh}</span>
+                  <span className={idx === 1 ? "text-[#DC2626] font-bold" : "text-[#172033] font-medium"}>
+                    {cat.name}
+                  </span>
+                  <span className="text-[11px] text-[#64748B] font-mono">{cat.windKmh}</span>
                 </div>
-                <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
+                <div className="mt-1 flex justify-between text-[11px] text-[#64748B] font-mono">
                   <span>{cat.windKnots}</span>
-                  <span className={idx === 1 ? "text-alert font-bold" : ""}>{cat.alert}</span>
+                  <span className={idx === 1 ? "text-[#DC2626] font-semibold" : ""}>{cat.alert}</span>
                 </div>
               </div>
             ))}
@@ -62,36 +64,42 @@ export function IntensityAnalysisView() {
         </div>
 
         {/* Rapid Intensification (RI) Metrics */}
-        <div className="border border-border bg-panel p-5">
-          <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-            <span className="font-display font-semibold uppercase tracking-wider text-foreground">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+          <div className="mb-3.5 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+            <span className="text-sm font-bold uppercase tracking-wider text-[#172033]">
               Rapid Intensification (RI) Analysis
             </span>
-            <Activity className="h-4 w-4 text-cyan" />
+            <Activity className="h-4 w-4 text-[#2563EB]" />
           </div>
-          <p className="text-[11px] text-muted-foreground leading-relaxed">
+          <p className="text-xs text-[#64748B] leading-relaxed">
             Cyclone Amphan demonstrated a historic Rapid Intensification phase on May 17–18, 2020,
             exploding from a Category 1 equivalent to Category 5 in under 24 hours (+65 kt gain),
             fueled by extraordinary ocean heat content in the central Bay of Bengal.
           </p>
 
-          <div className="mt-4 space-y-3 text-xs">
-            <div className="border border-border/50 bg-[#060D18] p-3">
-              <div className="text-[10px] text-muted-foreground">24-HOUR MAXIMUM WIND DELTA</div>
-              <div className="mt-1 font-display text-xl font-bold text-alert">+120 KM/H (+65 KT)</div>
-              <div className="text-[10px] text-cyan">Threshold for RI is +30 kt in 24 hours</div>
+          <div className="mt-4 space-y-3 text-xs font-mono">
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <div className="text-[10px] text-[#64748B] uppercase font-sans font-semibold">
+                24-Hour Maximum Wind Delta
+              </div>
+              <div className="mt-1 text-xl font-bold text-[#DC2626]">+120 KM/H (+65 KT)</div>
+              <div className="text-[11px] text-[#2563EB] mt-0.5">Threshold for RI is +30 kt in 24 hours</div>
             </div>
 
-            <div className="border border-border/50 bg-[#060D18] p-3">
-              <div className="text-[10px] text-muted-foreground">LOWEST RECORDED CENTRAL PRESSURE</div>
-              <div className="mt-1 font-display text-xl font-bold text-foreground">920 hPa</div>
-              <div className="text-[10px] text-muted-foreground">May 18, 06:00 UTC (Super Cyclone peak)</div>
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <div className="text-[10px] text-[#64748B] uppercase font-sans font-semibold">
+                Lowest Recorded Central Pressure
+              </div>
+              <div className="mt-1 text-xl font-bold text-[#172033]">920 hPa</div>
+              <div className="text-[11px] text-[#64748B] mt-0.5">May 18, 06:00 UTC (Super Cyclone peak)</div>
             </div>
 
-            <div className="border border-border/50 bg-[#060D18] p-3">
-              <div className="text-[10px] text-muted-foreground">ESTIMATED DVORAK T-NUMBER</div>
-              <div className="mt-1 font-display text-xl font-bold text-forecast">T6.5 – T7.0</div>
-              <div className="text-[10px] text-muted-foreground">Clear pinhole eye detected in thermal IR</div>
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <div className="text-[10px] text-[#64748B] uppercase font-sans font-semibold">
+                Estimated Dvorak T-Number
+              </div>
+              <div className="mt-1 text-xl font-bold text-[#D97706]">T6.5 – T7.0</div>
+              <div className="text-[11px] text-[#64748B] mt-0.5">Clear pinhole eye detected in thermal IR</div>
             </div>
           </div>
         </div>

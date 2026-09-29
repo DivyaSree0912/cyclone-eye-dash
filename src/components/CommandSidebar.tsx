@@ -1,22 +1,22 @@
 import {
-  Activity,
-  BrainCircuit,
+  BarChart3,
   ChevronLeft,
   ChevronRight,
   CloudLightning,
-  Compass,
-  Database,
   Eye,
   FileClock,
+  Fingerprint,
+  FlaskConical,
   Globe2,
+  History,
   Layers,
-  LineChart,
   Navigation,
   Radio,
   Satellite,
-  Settings,
-  ShieldAlert,
+  TrendingUp,
   Wind,
+  BrainCircuit,
+  Activity,
 } from "lucide-react";
 
 export type NavTab =
@@ -26,8 +26,12 @@ export type NavTab =
   | "intensity"
   | "environment"
   | "satellite"
-  | "ai_prediction"
+  | "fingerprint"
+  | "forecast"
   | "explainability"
+  | "counterfactual"
+  | "analogs"
+  | "performance"
   | "historical";
 
 interface CommandSidebarProps {
@@ -38,16 +42,57 @@ interface CommandSidebarProps {
   onOpenIntro: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Globe2; badge?: string }> = [
-  { id: "overview", label: "Overview", icon: Globe2 },
-  { id: "monitoring", label: "Monitoring", icon: Radio, badge: "ANALYSIS" },
-  { id: "track", label: "Cyclone Track", icon: Navigation },
-  { id: "intensity", label: "Intensity", icon: Wind },
-  { id: "environment", label: "Environment", icon: Layers },
-  { id: "satellite", label: "Satellite", icon: Satellite, badge: "READY" },
-  { id: "ai_prediction", label: "AI Prediction", icon: BrainCircuit },
-  { id: "explainability", label: "Explainability", icon: Eye, badge: "XAI" },
-  { id: "historical", label: "Historical Storms", icon: FileClock },
+interface NavItem {
+  id: NavTab;
+  label: string;
+  icon: typeof Globe2;
+  badge?: string;
+}
+
+interface NavSection {
+  groupTitle: string;
+  items: NavItem[];
+}
+
+const NAV_SECTIONS: NavSection[] = [
+  {
+    groupTitle: "Overview",
+    items: [
+      { id: "overview", label: "Dashboard", icon: Globe2 },
+    ],
+  },
+  {
+    groupTitle: "Operational Monitoring",
+    items: [
+      { id: "monitoring", label: "Live Monitoring", icon: Radio, badge: "LIVE" },
+      { id: "track", label: "Cyclone Track", icon: Navigation },
+      { id: "satellite", label: "Satellite Analysis", icon: Satellite },
+      { id: "environment", label: "Environmental Data", icon: Layers },
+    ],
+  },
+  {
+    groupTitle: "AI & Forecasting",
+    items: [
+      { id: "intensity", label: "AI Prediction", icon: BrainCircuit },
+      { id: "forecast", label: "Forecast & Uncertainty", icon: TrendingUp },
+    ],
+  },
+  {
+    groupTitle: "Research & Explainability",
+    items: [
+      { id: "fingerprint", label: "Evolution Fingerprint", icon: Fingerprint },
+      { id: "explainability", label: "Explainability (XAI)", icon: Eye },
+      { id: "counterfactual", label: "Counterfactual Lab", icon: FlaskConical },
+      { id: "analogs", label: "Historical Analogs", icon: History },
+    ],
+  },
+  {
+    groupTitle: "Benchmark",
+    items: [
+      { id: "performance", label: "Model Performance", icon: BarChart3, badge: "233P" },
+      { id: "historical", label: "Historical Storms", icon: FileClock },
+    ],
+  },
 ];
 
 export function CommandSidebar({
@@ -59,96 +104,106 @@ export function CommandSidebar({
 }: CommandSidebarProps) {
   return (
     <aside
-      className={`relative z-30 flex flex-col border-r border-border bg-[#070F1B] transition-all duration-300 ${
-        isCollapsed ? "w-16" : "w-64"
+      className={`relative z-20 flex shrink-0 flex-col border-r border-[#E2E8F0] bg-white transition-all duration-200 ${
+        isCollapsed ? "w-14" : "w-56"
       }`}
+      style={{ boxShadow: "2px 0 8px rgba(0,0,0,0.04)" }}
     >
-      {/* Branding Header */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
+      {/* Logo strip */}
+      {!isCollapsed && (
         <div
+          className="flex h-14 shrink-0 cursor-pointer items-center gap-2.5 border-b border-[#E2E8F0] px-4"
           onClick={onOpenIntro}
-          className="flex cursor-pointer items-center gap-3 overflow-hidden text-left"
-          title="Return to cinematic landing"
+          title="Return to intro"
         >
-          <div className="grid h-9 w-9 shrink-0 place-items-center border border-cyan/50 bg-cyan/10 text-cyan">
-            <CloudLightning className="h-5 w-5" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
+            <CloudLightning className="h-3.5 w-3.5" />
           </div>
-          {!isCollapsed && (
-            <div className="min-w-0">
-              <div className="truncate font-display text-sm font-bold uppercase tracking-wider text-foreground">
-                CYCLONE <span className="text-cyan">AI</span>
-              </div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-                COMMAND CENTER
-              </div>
+          <div>
+            <div className="text-sm font-bold leading-none text-[#0F172A]">
+              Cyclo<span className="text-[#1D4ED8]">Gen</span>
             </div>
-          )}
+            <div className="text-[9px] font-medium uppercase tracking-wider text-[#94A3B8] mt-0.5">
+              Navigation
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+      {isCollapsed && (
+        <div
+          className="flex h-14 shrink-0 cursor-pointer items-center justify-center border-b border-[#E2E8F0]"
+          onClick={onOpenIntro}
+        >
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
+            <CloudLightning className="h-3.5 w-3.5" />
+          </div>
+        </div>
+      )}
 
-      {/* Navigation List */}
-      <nav className="flex-1 space-y-1 overflow-y-auto p-2 font-mono text-xs">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onSelectTab(item.id)}
-              className={`group flex w-full items-center gap-3 rounded-none px-3 py-2.5 text-left transition-colors ${
-                isActive
-                  ? "border-l-2 border-cyan bg-cyan/10 font-semibold text-cyan"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
-              }`}
-              title={item.label}
-            >
-              <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-cyan" : "text-muted-foreground group-hover:text-foreground"}`} />
-              {!isCollapsed && (
-                <div className="flex flex-1 items-center justify-between truncate">
-                  <span className="truncate">{item.label}</span>
-                  {item.badge && (
-                    <span
-                      className={`ml-1.5 rounded px-1 py-0.2 text-[8px] uppercase tracking-wider ${
-                        item.badge === "ACTIVE"
-                          ? "bg-status/20 text-status"
-                          : item.badge === "READY"
-                          ? "bg-cyan/20 text-cyan"
-                          : "bg-cyan/20 text-cyan"
-                      }`}
-                    >
-                      {item.badge}
+      {/* Nav */}
+      <nav className="flex-1 overflow-y-auto custom-scrollbar py-3">
+        {NAV_SECTIONS.map((section, si) => (
+          <div key={si} className="mb-1">
+            {!isCollapsed && (
+              <div className="px-4 pb-1 pt-2 text-[9px] font-bold uppercase tracking-widest text-[#94A3B8]">
+                {section.groupTitle}
+              </div>
+            )}
+            {section.items.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  title={item.label}
+                  className={`group flex w-full items-center gap-2.5 px-4 py-2 text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? "border-l-[3px] border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
+                      : "border-l-[3px] border-transparent text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                  } ${isCollapsed ? "justify-center px-0" : ""}`}
+                >
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${isActive ? "text-[#1D4ED8]" : "text-[#94A3B8] group-hover:text-[#475569]"}`}
+                  />
+                  {!isCollapsed && (
+                    <span className="flex flex-1 items-center justify-between truncate">
+                      <span className="truncate">{item.label}</span>
+                      {item.badge && (
+                        <span
+                          className={`ml-2 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                            isActive
+                              ? "bg-[#BFDBFE] text-[#1E40AF]"
+                              : "bg-slate-100 text-[#64748B]"
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
                     </span>
                   )}
-                </div>
-              )}
-            </button>
-          );
-        })}
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
-      {/* Footer System Status & Collapse toggle */}
-      <div className="border-t border-border p-3 font-mono">
-        {!isCollapsed && (
-          <div className="mb-3 border border-border/60 bg-[#091524] p-2.5">
-            <div className="flex items-center justify-between text-[10px]">
-              <span className="text-muted-foreground">SYSTEM STATUS</span>
-              <span className="flex items-center gap-1 text-status">
-                <span className="h-1.5 w-1.5 rounded-full bg-status animate-pulse" />
-                ACTIVE
-              </span>
-            </div>
-            <div className="mt-1 text-[9px] text-muted-foreground">
-              MODE: <span className="text-cyan">ANALYSIS MODE</span>
-            </div>
-          </div>
-        )}
-
+      {/* Collapse toggle */}
+      <div className="border-t border-[#E2E8F0] p-2">
         <button
+          type="button"
           onClick={onToggleCollapse}
-          className="flex w-full items-center justify-center gap-2 border border-border/60 bg-panel py-2 text-[10px] uppercase text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 text-[11px] font-medium text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors"
           title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <><ChevronLeft className="h-4 w-4" /><span>COLLAPSE</span></>}
+          {isCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : (
+            <>
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span>Collapse</span>
+            </>
+          )}
         </button>
       </div>
     </aside>

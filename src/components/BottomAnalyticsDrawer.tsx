@@ -5,9 +5,7 @@ import {
   ChevronUp,
   CloudRain,
   Cpu,
-  LineChart as LineChartIcon,
   Navigation,
-  Table as TableIcon,
   ThermometerSun,
   Wind,
 } from "lucide-react";
@@ -79,18 +77,18 @@ export function BottomAnalyticsDrawer() {
   const [activeTab, setActiveTab] = useState<AnalyticsTab>("intensity");
 
   return (
-    <div className="relative z-20 flex flex-col border-t border-border bg-[#060D18] font-mono transition-all duration-300">
+    <div className="relative z-20 flex flex-col border-t border-[#E2E8F0] bg-white font-sans transition-all duration-300 shadow-sm">
       {/* Drawer Control Header Bar */}
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-border/80 bg-[#081220] px-4 text-xs">
+      <div className="flex h-11 shrink-0 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 text-xs">
         <div className="flex items-center gap-2">
-          <Activity className="h-3.5 w-3.5 text-cyan" />
-          <span className="font-display font-semibold uppercase tracking-wider text-foreground">
-            Meteorological & Model Analytics
+          <Activity className="h-4 w-4 text-[#2563EB]" />
+          <span className="font-semibold uppercase tracking-wider text-[#172033]">
+            Meteorological &amp; Model Analytics
           </span>
         </div>
 
         {/* Tab Navigation Buttons */}
-        <div className="flex items-center gap-1 overflow-x-auto text-[10px]">
+        <div className="flex items-center gap-1 overflow-x-auto text-[11px] font-medium">
           {[
             { id: "track", label: "DEMO WAYPOINTS", icon: Navigation },
             { id: "intensity", label: "INTENSITY TREND", icon: Wind },
@@ -107,13 +105,13 @@ export function BottomAnalyticsDrawer() {
                   setActiveTab(tab.id as AnalyticsTab);
                   setIsExpanded(true);
                 }}
-                className={`flex items-center gap-1.5 px-2.5 py-1 uppercase transition-colors ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 transition-colors ${
                   isActive && isExpanded
-                    ? "border-b border-cyan font-bold text-cyan"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-[#2563EB] font-semibold text-[#2563EB]"
+                    : "text-[#64748B] hover:text-[#172033]"
                 }`}
               >
-                <Icon className="h-3 w-3" />
+                <Icon className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{tab.label}</span>
               </button>
             );
@@ -121,17 +119,17 @@ export function BottomAnalyticsDrawer() {
 
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="ml-3 flex items-center gap-1 border border-border/70 bg-panel px-2 py-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="ml-3 flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#172033] transition-colors"
             title={isExpanded ? "Collapse Analytics" : "Expand Analytics"}
           >
             {isExpanded ? (
               <>
-                <span>HIDE</span>
+                <span>Hide</span>
                 <ChevronDown className="h-3.5 w-3.5" />
               </>
             ) : (
               <>
-                <span>EXPAND</span>
+                <span>Expand</span>
                 <ChevronUp className="h-3.5 w-3.5" />
               </>
             )}
@@ -141,32 +139,34 @@ export function BottomAnalyticsDrawer() {
 
       {/* Expanded Chart Body */}
       {isExpanded && (
-        <div className="h-64 p-4 overflow-hidden">
+        <div className="h-64 p-4 overflow-hidden bg-[#F8FAFC]">
           {activeTab === "intensity" && (
             <div className="flex h-full flex-col">
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>Maximum Sustained Wind Speed (km/h) & Central Pressure (hPa) Progression</span>
-                <span className="text-cyan font-semibold">STORM INTENSITY PROFILE (HISTORICAL DATA)</span>
+              <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <span>Maximum Sustained Wind Speed (km/h) &amp; Central Pressure (hPa) Progression</span>
+                <span className="text-[#2563EB] font-semibold font-mono text-[11px]">
+                  STORM INTENSITY PROFILE (HISTORICAL DATA)
+                </span>
               </div>
               <div className="mt-2 h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={INTENSITY_DATA} margin={{ top: 5, right: 20, left: -10, bottom: 0 }}>
                     <defs>
                       <linearGradient id="windGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#EF4444" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#EF4444" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#DC2626" stopOpacity={0.15} />
+                        <stop offset="95%" stopColor="#DC2626" stopOpacity={0.0} />
                       </linearGradient>
                       <linearGradient id="pressGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#38BDF8" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#2563EB" stopOpacity={0.15} />
+                        <stop offset="95%" stopColor="#2563EB" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis dataKey="time" stroke="#64748B" tick={{ fontSize: 9 }} />
-                    <YAxis stroke="#64748B" tick={{ fontSize: 9 }} domain={[40, 300]} />
-                    <Tooltip contentStyle={{ backgroundColor: "#091524", borderColor: "#1E293B", fontSize: "11px" }} />
-                    <Area type="monotone" dataKey="windKmh" name="Wind (km/h)" stroke="#EF4444" strokeWidth={2} fill="url(#windGrad)" />
-                    <Line type="monotone" dataKey="pressure" name="Pressure (hPa)" stroke="#38BDF8" strokeWidth={1.5} dot={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="time" stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} />
+                    <YAxis stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} domain={[40, 300]} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", borderRadius: "8px", fontSize: "11px", color: "#172033", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }} />
+                    <Area type="monotone" dataKey="windKmh" name="Wind (km/h)" stroke="#DC2626" strokeWidth={2} fill="url(#windGrad)" />
+                    <Line type="monotone" dataKey="pressure" name="Pressure (hPa)" stroke="#2563EB" strokeWidth={1.5} dot={false} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -175,19 +175,19 @@ export function BottomAnalyticsDrawer() {
 
           {activeTab === "sst" && (
             <div className="flex h-full flex-col">
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+              <div className="flex items-center justify-between text-xs text-[#64748B]">
                 <span>ERA5 Sea Surface Temperature (°C) along storm trajectory (28°C Threshold)</span>
-                <span className="text-forecast">OCEAN THERMAL CONTENT</span>
+                <span className="text-[#D97706] font-semibold font-mono text-[11px]">OCEAN THERMAL CONTENT</span>
               </div>
               <div className="mt-2 h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={SST_DATA} margin={{ top: 5, right: 20, left: -10, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis dataKey="step" stroke="#64748B" tick={{ fontSize: 9 }} />
-                    <YAxis stroke="#64748B" tick={{ fontSize: 9 }} domain={[27, 32]} />
-                    <Tooltip contentStyle={{ backgroundColor: "#091524", borderColor: "#1E293B", fontSize: "11px" }} />
-                    <Line type="monotone" dataKey="sst" name="SST (°C)" stroke="#F59E0B" strokeWidth={2.5} dot={{ r: 3 }} />
-                    <Line type="step" dataKey="threshold" name="Threshold (28°C)" stroke="#EF4444" strokeDasharray="4 4" strokeWidth={1} dot={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="step" stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} />
+                    <YAxis stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} domain={[27, 32]} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", borderRadius: "8px", fontSize: "11px", color: "#172033", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }} />
+                    <Line type="monotone" dataKey="sst" name="SST (°C)" stroke="#D97706" strokeWidth={2} dot={{ r: 3 }} />
+                    <Line type="step" dataKey="threshold" name="Threshold (28°C)" stroke="#DC2626" strokeDasharray="4 4" strokeWidth={1} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -196,19 +196,19 @@ export function BottomAnalyticsDrawer() {
 
           {activeTab === "atmosphere" && (
             <div className="flex h-full flex-col">
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>ERA5 200–850 hPa Vertical Wind Shear (m/s) & 500 hPa Relative Humidity (%)</span>
-                <span className="text-cyan">STEERING & ENVIRONMENTAL FORCING</span>
+              <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <span>ERA5 200–850 hPa Vertical Wind Shear (m/s) &amp; 500 hPa Relative Humidity (%)</span>
+                <span className="text-[#2563EB] font-semibold font-mono text-[11px]">STEERING &amp; FORCING</span>
               </div>
               <div className="mt-2 h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={ATMOSPHERE_DATA} margin={{ top: 5, right: 20, left: -10, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis dataKey="step" stroke="#64748B" tick={{ fontSize: 9 }} />
-                    <YAxis stroke="#64748B" tick={{ fontSize: 9 }} />
-                    <Tooltip contentStyle={{ backgroundColor: "#091524", borderColor: "#1E293B", fontSize: "11px" }} />
-                    <Bar dataKey="shear" name="Wind Shear (m/s)" fill="#38BDF8" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="rh500" name="Relative Humidity (%)" fill="#10B981" radius={[2, 2, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="step" stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} />
+                    <YAxis stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", borderRadius: "8px", fontSize: "11px", color: "#172033", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }} />
+                    <Bar dataKey="shear" name="Wind Shear (m/s)" fill="#2563EB" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="rh500" name="Relative Humidity (%)" fill="#16A34A" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -217,19 +217,19 @@ export function BottomAnalyticsDrawer() {
 
           {activeTab === "telemetry" && (
             <div className="flex h-full flex-col">
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>Baseline Neural Network (233 params) Training & Validation Loss</span>
-                <span className="text-status">OPTIMIZER: ADAM · MSE LOSS</span>
+              <div className="flex items-center justify-between text-xs text-[#64748B]">
+                <span>Baseline Neural Network (233 params) Training &amp; Validation Loss</span>
+                <span className="text-[#16A34A] font-semibold font-mono text-[11px]">OPTIMIZER: ADAM · MSE LOSS</span>
               </div>
               <div className="mt-2 h-52 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={TELEMETRY_DATA} margin={{ top: 5, right: 20, left: -10, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis dataKey="epoch" stroke="#64748B" tick={{ fontSize: 9 }} />
-                    <YAxis stroke="#64748B" tick={{ fontSize: 9 }} />
-                    <Tooltip contentStyle={{ backgroundColor: "#091524", borderColor: "#1E293B", fontSize: "11px" }} />
-                    <Line type="monotone" dataKey="trainLoss" name="Train MSE" stroke="#38BDF8" strokeWidth={2} />
-                    <Line type="monotone" dataKey="valLoss" name="Val MSE" stroke="#F59E0B" strokeWidth={2} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="epoch" stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} />
+                    <YAxis stroke="#64748B" tick={{ fontSize: 10, fill: "#64748B" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", borderRadius: "8px", fontSize: "11px", color: "#172033", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }} />
+                    <Line type="monotone" dataKey="trainLoss" name="Train MSE" stroke="#2563EB" strokeWidth={2} />
+                    <Line type="monotone" dataKey="valLoss" name="Val MSE" stroke="#D97706" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -238,50 +238,54 @@ export function BottomAnalyticsDrawer() {
 
           {activeTab === "track" && (
             <div className="flex h-full flex-col overflow-y-auto">
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-2">
+              <div className="flex items-center justify-between text-xs text-[#64748B] mb-2">
                 <span>Multi-Horizon Reference Waypoints (Historical Demo)</span>
-                <span className="text-cyan font-semibold">DEMO / HISTORICAL VISUALIZATION</span>
+                <span className="text-[#2563EB] font-semibold font-mono text-[11px]">
+                  DEMO / HISTORICAL VISUALIZATION
+                </span>
               </div>
-              <table className="w-full text-left text-[11px] border border-border/70">
-                <thead className="bg-[#091524] text-muted-foreground text-[10px]">
-                  <tr>
-                    <th className="p-2">HORIZON</th>
-                    <th className="p-2">REFERENCE LAT / LON</th>
-                    <th className="p-2">WIND (KM/H)</th>
-                    <th className="p-2">PRESSURE</th>
-                    <th className="p-2">STATUS</th>
-                    <th className="p-2">EXPECTED REGION</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/50">
-                  <tr className="hover:bg-accent/40">
-                    <td className="p-2 text-cyan font-bold">+24 HOURS</td>
-                    <td className="p-2">18.20°N, 87.40°E</td>
-                    <td className="p-2 text-alert">195 km/h</td>
-                    <td className="p-2">940 hPa</td>
-                    <td className="p-2 text-cyan font-semibold">HISTORICAL DEMO</td>
-                    <td className="p-2">North Bay of Bengal</td>
-                  </tr>
-                  <tr className="hover:bg-accent/40">
-                    <td className="p-2 text-cyan font-bold">+48 HOURS</td>
-                    <td className="p-2">21.80°N, 88.30°E</td>
-                    <td className="p-2 text-alert">157 km/h</td>
-                    <td className="p-2">965 hPa</td>
-                    <td className="p-2 text-cyan font-semibold">HISTORICAL DEMO</td>
-                    <td className="p-2">Sundarbans / West Bengal Landfall</td>
-                  </tr>
-                  <tr className="hover:bg-accent/40">
-                    <td className="p-2 text-cyan font-bold">+72 HOURS</td>
-                    <td className="p-2">25.10°N, 89.60°E</td>
-                    <td className="p-2 text-forecast">83 km/h</td>
-                    <td className="p-2">988 hPa</td>
-                    <td className="p-2 text-cyan font-semibold">HISTORICAL DEMO</td>
-                    <td className="p-2">Inland Dissipation (Bangladesh)</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div className="mt-2 text-[9px] text-muted-foreground">
-                <span className="text-amber-300 font-bold">SCIENTIFIC NOTE: </span>
+              <div className="overflow-x-auto rounded-lg border border-[#E2E8F0] bg-white">
+                <table className="w-full text-left text-xs font-mono">
+                  <thead className="bg-[#F8FAFC] text-[#64748B] text-[10px] uppercase border-b border-[#E2E8F0]">
+                    <tr>
+                      <th className="p-2.5">Horizon</th>
+                      <th className="p-2.5">Reference Position</th>
+                      <th className="p-2.5">Wind Speed</th>
+                      <th className="p-2.5">Pressure</th>
+                      <th className="p-2.5">Status</th>
+                      <th className="p-2.5">Region</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0]">
+                    <tr className="hover:bg-slate-50">
+                      <td className="p-2.5 text-[#2563EB] font-bold">+24 HOURS</td>
+                      <td className="p-2.5">18.20°N, 87.40°E</td>
+                      <td className="p-2.5 text-[#DC2626] font-semibold">195 km/h</td>
+                      <td className="p-2.5">940 hPa</td>
+                      <td className="p-2.5 text-[#2563EB] font-semibold">HISTORICAL DEMO</td>
+                      <td className="p-2.5 text-[#64748B]">North Bay of Bengal</td>
+                    </tr>
+                    <tr className="hover:bg-slate-50">
+                      <td className="p-2.5 text-[#2563EB] font-bold">+48 HOURS</td>
+                      <td className="p-2.5">21.80°N, 88.30°E</td>
+                      <td className="p-2.5 text-[#DC2626] font-semibold">157 km/h</td>
+                      <td className="p-2.5">965 hPa</td>
+                      <td className="p-2.5 text-[#2563EB] font-semibold">HISTORICAL DEMO</td>
+                      <td className="p-2.5 text-[#64748B]">Sundarbans / West Bengal Landfall</td>
+                    </tr>
+                    <tr className="hover:bg-slate-50">
+                      <td className="p-2.5 text-[#2563EB] font-bold">+72 HOURS</td>
+                      <td className="p-2.5">25.10°N, 89.60°E</td>
+                      <td className="p-2.5 text-[#2563EB] font-semibold">83 km/h</td>
+                      <td className="p-2.5">988 hPa</td>
+                      <td className="p-2.5 text-[#2563EB] font-semibold">HISTORICAL DEMO</td>
+                      <td className="p-2.5 text-[#64748B]">Inland Dissipation (Bangladesh)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-2 text-[10px] text-[#64748B]">
+                <span className="text-amber-800 font-bold">SCIENTIFIC NOTE: </span>
                 Current baseline predicts intensity from storm position; future track forecasting is not yet enabled.
               </div>
             </div>

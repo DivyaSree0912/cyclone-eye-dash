@@ -6,6 +6,7 @@
 import type {
   ApiResult,
   HealthResponse,
+  LiveDataResponse,
   ModelNotReadyErrorDetail,
   PredictionRequest,
   PredictionResponse,
@@ -128,4 +129,12 @@ export async function requestCyclonePrediction(
     method: "POST",
     body: JSON.stringify(request),
   });
+}
+
+/**
+ * Fetch latest live cyclone bulletin and NRT environmental NWP data.
+ * Endpoint: GET /api/live/latest
+ */
+export async function fetchLiveLatest(): Promise<ApiResult<LiveDataResponse>> {
+  return fetchApi<LiveDataResponse>("/api/live/latest", { method: "GET" });
 }

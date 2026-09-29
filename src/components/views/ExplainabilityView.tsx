@@ -1,89 +1,101 @@
-import { AlertCircle, Eye, HelpCircle, Layers, Sparkles, Zap } from "lucide-react";
+import { Eye, AlertCircle, Info, BarChart3, Zap } from "lucide-react";
+
+const SECTIONS = [
+  {
+    title: "Feature Attribution",
+    icon: BarChart3,
+    method: "Integrated Gradients",
+    desc: "Quantifies the contribution of each input feature (lat, lon) to the model output by integrating gradients along a path from baseline to input.",
+  },
+  {
+    title: "Environmental Drivers",
+    icon: Zap,
+    method: "ERA5 Correlation",
+    desc: "Correlates observed atmospheric fields (SST, shear, RH, MSLP) with cyclone intensity to identify dominant thermodynamic and kinematic drivers.",
+  },
+  {
+    title: "Satellite Saliency",
+    icon: Eye,
+    method: "Gradient-weighted CAM",
+    desc: "Highlights pixels in INSAT-3D IR imagery most influential to the model's intensity estimate using class activation mapping.",
+  },
+  {
+    title: "Model Explanation",
+    icon: Info,
+    method: "SHAP Values",
+    desc: "Provides a game-theoretically grounded attribution of feature contributions using SHapley Additive exPlanations.",
+  },
+];
 
 export function ExplainabilityView() {
   return (
-    <div className="flex-1 overflow-y-auto p-6 font-mono custom-scrollbar">
-      {/* View Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-4">
-        <div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-cyan">
-            Explainable AI (XAI) & Attribution
-          </div>
-          <h2 className="font-display text-2xl font-bold uppercase tracking-wider text-foreground">
-            Model Interpretability & Saliency
-          </h2>
-        </div>
-        <div className="border border-cyan/40 bg-cyan/10 px-3 py-1.5 text-xs text-cyan">
-          XAI MODULE — PLANNED
-        </div>
-      </div>
-
-      {/* Planned Notice */}
-      <div className="mb-6 border-l-2 border-cyan bg-[#091624] p-4 text-xs">
-        <div className="flex items-center gap-2 font-bold text-cyan">
-          <AlertCircle className="h-4 w-4" />
-          <span>SCIENTIFIC TRANSPARENCY & DECISION-SUPPORT ASSURANCE</span>
-        </div>
-        <p className="mt-2 text-muted-foreground leading-relaxed">
-          The Explainability Engine will provide pixel-level gradient attribution (Grad-CAM) over INSAT-3D
-          convective clouds and integrated gradient feature importance for ERA5 environmental drivers.
-          This interface demonstrates the target XAI architecture pending multimodal model training.
+    <div className="flex-1 overflow-y-auto custom-scrollbar bg-[#F0F4F8] p-6 space-y-6">
+      {/* Header */}
+      <div className="border-b border-[#E2E8F0] bg-white -mx-6 -mt-6 px-6 py-5 mb-6">
+        <div className="cg-view-overline">Explainability (XAI)</div>
+        <h2 className="cg-view-title">Model Explainability &amp; Feature Attribution</h2>
+        <p className="cg-view-sub">
+          Interpretability tools for understanding what drives the model's intensity predictions.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {/* Grad-CAM Saliency Architecture */}
-        <div className="border border-border bg-panel p-5">
-          <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-            <span className="font-display font-semibold uppercase tracking-wider text-foreground">
-              Satellite Grad-CAM Saliency
-            </span>
-            <Eye className="h-4 w-4 text-cyan" />
-          </div>
-          <p className="text-[11px] text-muted-foreground">
-            Target: Convolutional feature activations from <code className="text-cyan">SatelliteEncoder.features</code>.
-            Generates coarse 2D heatmaps highlighting eye-wall convection and outflow feeder bands.
-          </p>
-          <div className="mt-4 flex h-48 items-center justify-center border border-dashed border-border/70 bg-[#060D18]">
-            <div className="text-center text-muted-foreground">
-              <Eye className="mx-auto h-8 w-8 text-cyan/50 mb-2" />
-              <div className="text-xs font-semibold text-foreground">GRAD-CAM HEATMAP OVERLAY</div>
-              <div className="text-[10px] mt-1 text-cyan">Pending trained multimodal weights</div>
-            </div>
+      {/* Status notice */}
+      <div className="cg-notice">
+        <div className="flex items-start gap-2">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <div>
+            <div className="text-sm font-bold text-amber-800">Awaiting Trained Multimodal Model</div>
+            <p className="mt-1 text-sm text-amber-700">
+              All attribution values shown here require the full multimodal model to be trained and connected.
+              The current BaselineFFN only uses 2 inputs (lat, lon), making meaningful attribution trivial and not representative of the planned system.
+            </p>
           </div>
         </div>
+      </div>
 
-        {/* Environmental Feature Contribution */}
-        <div className="border border-border bg-panel p-5">
-          <div className="mb-3 flex items-center justify-between border-b border-border pb-2">
-            <span className="font-display font-semibold uppercase tracking-wider text-foreground">
-              Environmental Attribution (SHAP / IG)
-            </span>
-            <Zap className="h-4 w-4 text-cyan" />
-          </div>
-          <p className="text-[11px] text-muted-foreground">
-            Measures relative contribution of atmospheric factors towards rapid intensification or decay.
-          </p>
-
-          {/* Conceptual Feature Bar Display */}
-          <div className="mt-4 space-y-3">
-            {[
-              { name: "Sea Surface Temperature (>30°C)", weight: "Positive Force (+38%)", color: "bg-alert" },
-              { name: "Low Vertical Wind Shear (<10 m/s)", weight: "Favorable (+29%)", color: "bg-cyan" },
-              { name: "Mid-Tropospheric Moisture (500 hPa)", weight: "Moist Core (+18%)", color: "bg-status" },
-              { name: "Upper Tropospheric Outflow", weight: "Divergence (+15%)", color: "bg-forecast" },
-            ].map((f) => (
-              <div key={f.name} className="border border-border/50 bg-[#060D18] p-2.5">
-                <div className="flex justify-between text-[11px]">
-                  <span className="font-semibold text-foreground">{f.name}</span>
-                  <span className="text-muted-foreground">{f.weight}</span>
+      {/* Attribution sections */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {SECTIONS.map((s) => {
+          const Icon = s.icon;
+          return (
+            <div key={s.title} className="cg-card p-5">
+              <div className="mb-3 flex items-center gap-3 border-b border-[#E2E8F0] pb-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
+                  <Icon className="h-4 w-4" />
                 </div>
-                <div className="mt-1.5 h-1.5 w-full bg-muted overflow-hidden">
-                  <div className={`h-full ${f.color} w-3/4`} />
+                <div>
+                  <div className="text-sm font-bold text-[#0F172A]">{s.title}</div>
+                  <div className="text-[11px] font-semibold text-[#1D4ED8]">{s.method}</div>
                 </div>
               </div>
-            ))}
-          </div>
+              <p className="text-[12px] text-[#64748B] leading-relaxed">{s.desc}</p>
+              <div className="mt-4 cg-awaiting" style={{ minHeight: 60 }}>
+                <span className="text-[11px] font-semibold text-[#94A3B8]">Awaiting feature attribution</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Supporting / Opposing Factors */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="cg-card p-5">
+          <div className="mb-3 text-sm font-bold text-[#15803D]">⬆ Supporting Factors (Intensification)</div>
+          {["Sea Surface Temperature Enthalpy Flux", "Low Vertical Wind Shear (< 15 kt)", "Upper-Tropospheric Outflow Divergence", "Ocean Heat Content Reservoir (> 60 kJ/cm²)"].map(f => (
+            <div key={f} className="mb-2 flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
+              <span className="text-[12px] text-[#475569]">{f}</span>
+              <span className="cg-badge-amber text-[9px]">Awaiting attribution</span>
+            </div>
+          ))}
+        </div>
+        <div className="cg-card p-5">
+          <div className="mb-3 text-sm font-bold text-[#B91C1C]">⬇ Opposing Factors (Weakening)</div>
+          {["Mid-Level Dry Air Inflow (700 hPa)", "Approaching Coastal Land Friction", "Increasing Sea Surface Cooling Wake"].map(f => (
+            <div key={f} className="mb-2 flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
+              <span className="text-[12px] text-[#475569]">{f}</span>
+              <span className="cg-badge-amber text-[9px]">Awaiting attribution</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

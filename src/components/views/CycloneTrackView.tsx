@@ -1,6 +1,6 @@
 import { Compass, FileSpreadsheet, MapPin, Navigation } from "lucide-react";
 
-// Waypoint samples from historical 44 observations of Amphan
+// Waypoint samples from historical observations of Amphan
 const SAMPLE_TRACK_POINTS = [
   { time: "16-00z", lat: 10.4, lon: 86.6, wind: 30, press: 1000, stage: "Depression" },
   { time: "16-12z", lat: 10.9, lon: 86.3, wind: 40, press: 994, stage: "Deep Depression" },
@@ -17,54 +17,54 @@ const SAMPLE_TRACK_POINTS = [
 
 export function CycloneTrackView() {
   return (
-    <div className="flex-1 overflow-y-auto p-6 font-mono custom-scrollbar">
+    <div className="flex-1 overflow-y-auto p-6 font-sans custom-scrollbar bg-[#F5F7FA]">
       {/* View Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-cyan">
-            IBTrACS Historical Best-Track & Telemetry
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+            IBTrACS Historical Best-Track &amp; Telemetry
           </div>
-          <h2 className="font-display text-2xl font-bold uppercase tracking-wider text-foreground">
-            Cyclone Trajectory & Waypoint Archive
+          <h2 className="text-2xl font-bold tracking-tight text-[#172033]">
+            Cyclone Trajectory &amp; Waypoint Archive
           </h2>
         </div>
-        <div className="border border-cyan/40 bg-cyan/10 px-3 py-1.5 text-xs text-cyan">
+        <div className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs text-[#2563EB] font-semibold font-mono">
           44 OBSERVED TRACK POINTS
         </div>
       </div>
 
       {/* Trajectory Table */}
-      <div className="border border-border bg-panel p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-border pb-2">
-          <span className="font-display font-semibold uppercase tracking-wider text-foreground">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <div className="mb-4 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+          <span className="text-sm font-bold uppercase tracking-wider text-[#172033]">
             Track Observations (Selected Storm)
           </span>
-          <FileSpreadsheet className="h-4 w-4 text-cyan" />
+          <FileSpreadsheet className="h-4 w-4 text-[#2563EB]" />
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border border-border/60">
-            <thead className="bg-[#091524] text-muted-foreground text-[10px]">
+        <div className="overflow-x-auto rounded-lg border border-[#E2E8F0]">
+          <table className="w-full text-left text-xs font-mono">
+            <thead className="bg-[#F8FAFC] text-[#64748B] text-[10px] uppercase border-b border-[#E2E8F0]">
               <tr>
-                <th className="p-2.5">TIMESTAMP (UTC)</th>
-                <th className="p-2.5">LATITUDE</th>
-                <th className="p-2.5">LONGITUDE</th>
-                <th className="p-2.5">WIND (KT)</th>
-                <th className="p-2.5">WIND (KM/H)</th>
-                <th className="p-2.5">PRESSURE</th>
-                <th className="p-2.5">IMD CLASSIFICATION</th>
+                <th className="p-2.5">Timestamp (UTC)</th>
+                <th className="p-2.5">Latitude</th>
+                <th className="p-2.5">Longitude</th>
+                <th className="p-2.5">Wind (kt)</th>
+                <th className="p-2.5">Wind (km/h)</th>
+                <th className="p-2.5">Pressure</th>
+                <th className="p-2.5">IMD Classification</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/50">
+            <tbody className="divide-y divide-[#E2E8F0]">
               {SAMPLE_TRACK_POINTS.map((pt, idx) => (
-                <tr key={idx} className="hover:bg-accent/40">
-                  <td className="p-2.5 font-bold text-foreground">{pt.time}</td>
-                  <td className="p-2.5">{pt.lat.toFixed(2)}°N</td>
-                  <td className="p-2.5">{pt.lon.toFixed(2)}°E</td>
-                  <td className="p-2.5 text-alert">{pt.wind}</td>
-                  <td className="p-2.5 text-alert font-bold">{Math.round(pt.wind * 1.852)}</td>
-                  <td className="p-2.5">{pt.press} hPa</td>
-                  <td className="p-2.5 text-cyan">{pt.stage}</td>
+                <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                  <td className="p-2.5 font-bold text-[#172033]">{pt.time}</td>
+                  <td className="p-2.5 text-[#172033]">{pt.lat.toFixed(2)}°N</td>
+                  <td className="p-2.5 text-[#172033]">{pt.lon.toFixed(2)}°E</td>
+                  <td className="p-2.5 text-[#DC2626] font-semibold">{pt.wind}</td>
+                  <td className="p-2.5 text-[#DC2626] font-bold">{Math.round(pt.wind * 1.852)}</td>
+                  <td className="p-2.5 text-[#172033]">{pt.press} hPa</td>
+                  <td className="p-2.5 text-[#2563EB] font-medium">{pt.stage}</td>
                 </tr>
               ))}
             </tbody>

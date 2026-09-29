@@ -25,8 +25,8 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
     };
     window.addEventListener("resize", handleResize);
 
-    // Particle system simulating cyclonic vortex rotation
-    const particleCount = 180;
+    // Particle system simulating subtle atmospheric vortex rotation on light canvas
+    const particleCount = 140;
     const particles: Array<{
       angle: number;
       radius: number;
@@ -39,13 +39,13 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
     const numArms = 3;
     for (let i = 0; i < particleCount; i++) {
       const arm = i % numArms;
-      const baseRadius = Math.random() * (Math.min(width, height) * 0.46) + 30;
+      const baseRadius = Math.random() * (Math.min(width, height) * 0.44) + 30;
       particles.push({
         angle: (arm * (Math.PI * 2 / numArms)) + (baseRadius * 0.008) + (Math.random() * 0.4),
         radius: baseRadius,
-        speed: 0.003 + (120 / (baseRadius + 40)) * 0.002, // inner rotates faster
-        size: Math.random() * 2.2 + 0.8,
-        alpha: Math.random() * 0.6 + 0.25,
+        speed: 0.002 + (100 / (baseRadius + 50)) * 0.0015,
+        size: Math.random() * 2 + 1,
+        alpha: Math.random() * 0.35 + 0.15,
         arm,
       });
     }
@@ -53,14 +53,14 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
     let radarAngle = 0;
 
     const render = () => {
-      ctx.fillStyle = "rgba(7, 13, 22, 0.22)"; // gradual dark trail
+      ctx.fillStyle = "rgba(245, 247, 250, 0.25)"; // light trail fade
       ctx.fillRect(0, 0, width, height);
 
       const centerX = width / 2;
       const centerY = height / 2;
 
-      // Draw subtle concentric radar rings
-      ctx.strokeStyle = "rgba(42, 85, 120, 0.16)";
+      // Draw subtle concentric range rings
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.45)";
       ctx.lineWidth = 1;
       const maxR = Math.min(width, height) * 0.44;
       for (let r = 80; r <= maxR; r += 90) {
@@ -69,47 +69,45 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
         ctx.stroke();
       }
 
-      // Draw sweeping radar beam
-      radarAngle += 0.015;
+      // Draw subtle radar sweep
+      radarAngle += 0.012;
       const radarGrad = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, maxR);
-      radarGrad.addColorStop(0, "rgba(56, 189, 248, 0.08)");
-      radarGrad.addColorStop(1, "rgba(14, 165, 233, 0.0)");
+      radarGrad.addColorStop(0, "rgba(37, 99, 235, 0.06)");
+      radarGrad.addColorStop(1, "rgba(37, 99, 235, 0.0)");
 
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(centerX, centerY);
-      ctx.arc(centerX, centerY, maxR, radarAngle - 0.28, radarAngle);
+      ctx.arc(centerX, centerY, maxR, radarAngle - 0.25, radarAngle);
       ctx.closePath();
       ctx.fillStyle = radarGrad;
       ctx.fill();
       ctx.restore();
 
-      // Draw rotating cyclonic cloud vortex particles
+      // Draw rotating cyclonic vortex particles in clean solid blue and subtle red
       for (const p of particles) {
         p.angle += p.speed;
-        // Inward spiral motion
-        p.radius -= 0.12;
+        p.radius -= 0.08;
         if (p.radius < 25) {
           p.radius = Math.min(width, height) * 0.44;
           p.angle = (p.arm * (Math.PI * 2 / numArms)) + Math.random() * 0.5;
         }
 
         const x = centerX + Math.cos(p.angle) * p.radius;
-        const y = centerY + Math.sin(p.angle) * (p.radius * 0.72); // slightly elliptical for 3D perspective
+        const y = centerY + Math.sin(p.angle) * (p.radius * 0.72);
 
-        // Draw particle with glow
         ctx.beginPath();
         ctx.arc(x, y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.radius < 90
-          ? `rgba(239, 68, 68, ${p.alpha})` // eye core intensity (red)
-          : `rgba(56, 189, 248, ${p.alpha * 0.8})`; // outer convection (cyan)
+          ? `rgba(220, 38, 38, ${p.alpha * 0.7})` // inner core
+          : `rgba(37, 99, 235, ${p.alpha * 0.6})`; // outer convection
         ctx.fill();
       }
 
       // Eye of the cyclone indicator
       ctx.beginPath();
-      ctx.arc(centerX, centerY, 18, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(239, 68, 68, 0.6)";
+      ctx.arc(centerX, centerY, 16, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.4)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -125,80 +123,66 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
   }, []);
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-[#050B14] text-foreground">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-[#F5F7FA] text-[#172033] font-sans">
       {/* Dynamic atmospheric vortex canvas */}
-      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-90" />
-
-      {/* Lat/Lon Cyber grid overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-15"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(56, 189, 248, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-        }}
-        aria-hidden
-      />
-
-      {/* Atmospheric vignette */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(3,7,14,0.85)_100%)]" />
+      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-80" />
 
       {/* Top Banner */}
-      <header className="relative z-10 flex w-full items-center justify-between border-b border-cyan/15 bg-[#07111E]/80 px-6 py-4 backdrop-blur-md">
+      <header className="relative z-10 flex w-full items-center justify-between border-b border-[#E2E8F0] bg-white/90 px-6 py-4 backdrop-blur-sm shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center border border-cyan/50 bg-cyan/10">
-            <CloudLightning className="h-5 w-5 text-cyan" />
+          <div className="grid h-10 w-10 place-items-center rounded-lg border border-blue-200 bg-blue-50 text-[#2563EB]">
+            <CloudLightning className="h-5 w-5" />
           </div>
           <div>
-            <div className="font-display text-base font-bold tracking-wider text-foreground">
-              CYCLONE <span className="text-cyan">AI</span>
+            <div className="text-base font-bold tracking-tight text-[#172033]">
+              Cyclo<span className="text-[#2563EB]">Gen</span>
             </div>
-            <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan/90">
-              AI-Powered Tropical Cyclone Intelligence
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+              Intelligent Cyclone Analytics &amp; Forecasting
             </div>
           </div>
         </div>
 
-        <div className="hidden items-center gap-2 font-mono text-[11px] sm:flex text-muted-foreground">
-          <span className="border border-border/80 bg-panel px-3 py-1 text-foreground">
+        <div className="hidden items-center gap-2 font-mono text-xs sm:flex text-[#64748B]">
+          <span className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 font-semibold text-[#172033]">
             NORTH INDIAN OCEAN
           </span>
-          <span className="text-cyan">/</span>
-          <span className="border border-border/80 bg-panel px-3 py-1 text-foreground">
+          <span className="text-[#CBD5E1]">/</span>
+          <span className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 font-semibold text-[#172033]">
             BAY OF BENGAL
           </span>
         </div>
       </header>
 
-      {/* Center Cinematic Content */}
+      {/* Center Content */}
       <main className="relative z-10 my-auto flex max-w-4xl flex-col items-center px-6 text-center">
         {/* Badges strip */}
-        <div className="mb-6 flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
-          <span className="border border-cyan/40 bg-cyan/10 px-3 py-1 text-cyan">
-            SATELLITE · ERA5 · IBTrACS
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
+          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[#2563EB]">
+            IBTrACS · ERA5 · INSAT-3D
           </span>
-          <span className="border border-cyan/40 bg-cyan/10 px-3 py-1 text-cyan">
-            DEEP LEARNING PIPELINE
+          <span className="rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-[#475569] shadow-2xs">
+            Research-Grade Multimodal Architecture
           </span>
-          <span className="border border-status/40 bg-status/10 px-3 py-1 text-status">
-            ANALYSIS MODE
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[#16A34A] font-semibold">
+            Analysis Mode
           </span>
         </div>
 
         {/* Hero Title */}
-        <h1 className="font-display text-3xl font-bold uppercase tracking-[0.12em] text-foreground sm:text-5xl md:text-6xl">
-          CYCLONE MONITORING &amp; <span className="text-cyan">INTELLIGENCE SYSTEM</span>
+        <h1 className="text-4xl font-extrabold uppercase tracking-tight text-[#172033] sm:text-6xl md:text-7xl leading-tight">
+          Cyclo<span className="text-[#2563EB]">Gen</span>
         </h1>
 
         {/* Subtitle */}
-        <p className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-cyan/90 sm:text-sm md:text-base">
-          Multimodal Deep Learning for Tropical Cyclone Intensity &amp; Track Prediction
+        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-[#2563EB] sm:text-sm md:text-base font-semibold">
+          Intelligent Tropical Cyclone Analytics &amp; Forecasting
         </p>
 
         {/* Mission Statement */}
-        <p className="mt-3 max-w-2xl font-sans text-xs text-muted-foreground/90 sm:text-sm">
-          Multi-source satellite and weather data integration (IBTrACS, ERA5, INSAT-3D) for trajectory forecasting,
-          intensity classification, and early disaster preparedness.
+        <p className="mt-3 max-w-2xl text-sm text-[#64748B] sm:text-base leading-relaxed">
+          A multimodal research platform for analyzing cyclone evolution using historical track observations,
+          atmospheric data, and satellite observations.
         </p>
 
         {/* Primary Action Button */}
@@ -206,50 +190,49 @@ export function CinematicLanding({ onEnter }: CinematicLandingProps) {
           <button
             onClick={onEnter}
             type="button"
-            className="group relative flex items-center gap-3 overflow-hidden border border-cyan/60 bg-cyan/15 px-8 py-4 font-mono text-xs uppercase tracking-[0.22em] text-cyan transition-all duration-300 hover:border-cyan hover:bg-cyan hover:text-black hover:shadow-[0_0_35px_rgba(56,189,248,0.55)] active:scale-95"
+            className="group flex items-center gap-3 rounded-lg bg-[#2563EB] px-8 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:scale-98 transition-all"
           >
-            <span className="relative z-10 font-semibold">ENTER COMMAND CENTER</span>
-            <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            <span>ENTER CYCLOGEN PLATFORM</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </button>
 
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+          <span className="font-mono text-xs text-[#64748B]">
             Launch operational analysis workspace
           </span>
         </div>
 
         {/* Bottom 4 Info Cards */}
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 font-mono text-left w-full">
-          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">DATA SOURCES</div>
-            <div className="mt-1 font-display text-xs font-semibold text-cyan">IBTrACS • ERA5 • INSAT-3D</div>
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 text-left w-full">
+          <div className="rounded-xl border border-[#E2E8F0] bg-white/95 p-4 shadow-xs">
+            <div className="text-[10px] text-[#64748B] uppercase font-semibold">Data Sources</div>
+            <div className="mt-1 text-sm font-bold text-[#2563EB]">IBTrACS · ERA5 · INSAT-3D</div>
           </div>
-          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">ANALYTICS</div>
-            <div className="mt-1 font-display text-xs font-semibold text-foreground">TRACK • INTENSITY • ENVIRONMENT</div>
+          <div className="rounded-xl border border-[#E2E8F0] bg-white/95 p-4 shadow-xs">
+            <div className="text-[10px] text-[#64748B] uppercase font-semibold">Analytics</div>
+            <div className="mt-1 text-sm font-bold text-[#172033]">Track · Intensity · Weather</div>
           </div>
-          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">AI SYSTEM</div>
-            <div className="mt-1 font-display text-xs font-semibold text-cyan">MULTIMODAL ANALYSIS</div>
+          <div className="rounded-xl border border-[#E2E8F0] bg-white/95 p-4 shadow-xs">
+            <div className="text-[10px] text-[#64748B] uppercase font-semibold">AI Architecture</div>
+            <div className="mt-1 text-sm font-bold text-[#2563EB]">CycloGen Baseline (Loaded)</div>
           </div>
-          <div className="border border-border/60 bg-[#07111E]/80 p-3.5 backdrop-blur-sm">
-            <div className="text-[10px] text-muted-foreground uppercase">SYSTEM</div>
-            <div className="mt-1 flex items-center gap-1.5 font-display text-xs font-semibold text-status">
-              <span className="h-1.5 w-1.5 rounded-full bg-status animate-pulse" />
-              ANALYSIS MODE
+          <div className="rounded-xl border border-[#E2E8F0] bg-white/95 p-4 shadow-xs">
+            <div className="text-[10px] text-[#64748B] uppercase font-semibold">System State</div>
+            <div className="mt-1 flex items-center gap-1.5 text-sm font-bold text-[#16A34A]">
+              <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
+              Analysis Mode
             </div>
           </div>
         </div>
       </main>
 
       {/* Bottom Telemetry Footer */}
-      <footer className="relative z-10 flex w-full items-center justify-between border-t border-border/40 bg-[#07111E]/70 px-6 py-3 font-mono text-[10px] text-muted-foreground backdrop-blur-md">
+      <footer className="relative z-10 flex w-full items-center justify-between border-t border-[#E2E8F0] bg-white/90 px-6 py-3 font-mono text-xs text-[#64748B] shadow-2xs">
         <div className="flex items-center gap-4">
           <span>LAT 15.00°N · LON 86.60°E</span>
           <span className="hidden sm:inline">BASIN: NORTH INDIAN OCEAN</span>
         </div>
-        <div className="flex items-center gap-2 text-cyan">
-          <Compass className="h-3.5 w-3.5" />
+        <div className="flex items-center gap-2 text-[#2563EB] font-medium">
+          <Compass className="h-4 w-4" />
           <span>OPERATIONAL ANALYSIS ENVIRONMENT</span>
         </div>
       </footer>

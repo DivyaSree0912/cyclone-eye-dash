@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { CloudLightning, Compass, Sparkles } from "lucide-react";
+import { CloudLightning, Database, Activity, Cpu, Clock } from "lucide-react";
 import { useBackendHealth } from "@/hooks/use-backend-health";
+import { useLiveCycloneData } from "@/hooks/use-live-cyclone";
 
 interface CommandHeaderProps {
   onOpenIntro: () => void;
@@ -9,107 +10,79 @@ interface CommandHeaderProps {
 export function CommandHeader({ onOpenIntro }: CommandHeaderProps) {
   const [timeStr, setTimeStr] = useState<string>("");
   const { data: healthResult } = useBackendHealth();
+  const { data: liveResult } = useLiveCycloneData();
 
   useEffect(() => {
-    const updateTime = () => {
+    const update = () => {
       const now = new Date();
-      const datePart = now.toUTCString().slice(5, 16).toUpperCase();
-      const timePart = now.toISOString().slice(11, 19);
-      setTimeStr(`${datePart} · ${timePart} UTC`);
+      setTimeStr(now.toUTCString().replace("GMT", "UTC").slice(5));
     };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
   }, []);
 
-  const isModelReady = healthResult?.status === "success" && healthResult.data.model_loaded;
-  const isBackendOnline = healthResult?.status === "success";
+  const isModelReady = healthResult?.status === "success" && (healthResult as any).data?.model_loaded;
+  const livePayload = liveResult?.status === "success" ? (liveResult as any).data : null;
+  const hasActiveCyclone = Boolean(
+    livePayload?.cyclone?.name && livePayload.cyclone.name !== "UNNAMED" &&
+    livePayload.cyclone.latitude !== null
+  );
+
+  let modeLabel = "ARCHIVE MODE";
+  let modeColor = "bg-slate-100 text-slate-600 border-slate-200";
+  if (hasActiveCyclone && livePayload?.status === "live") {
+    modeLabel = "LIVE";
+    modeColor = "bg-emerald-50 text-emerald-700 border-emerald-200";
+  }
 
   return (
-    <header className="relative z-20 flex min-h-16 shrink-0 items-center justify-between border-b border-border bg-header px-4 md:px-6 font-mono">
-      {/* Left: Product Identity & Subtitle */}
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="grid h-10 w-10 shrink-0 place-items-center border border-cyan/50 bg-cyan/10 text-cyan">
-          <CloudLightning className="h-5 w-5" />
+    <header className="z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 shadow-sm">
+      {/* Logo */}
+      <div className="flex items-center gap-3 cursor-pointer" onClick={onOpenIntro} title="Return to intro">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
+          <CloudLightning className="h-4 w-4" />
         </div>
-        <div className="min-w-0">
-          <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/90">
-            AI-Powered Tropical Cyclone Intelligence
+        <div>
+          <div className="text-base font-bold leading-none text-[#0F172A]">
+            Cyclo<span className="text-[#1D4ED8]">Gen</span>
           </div>
-          <div className="flex items-center gap-2">
-            <h1 className="truncate font-display text-lg font-bold uppercase tracking-[0.08em] sm:text-xl text-foreground">
-              CYCLONE <span className="text-cyan">AI</span>
-            </h1>
-            <div className="hidden xl:flex items-center gap-1.5 text-[9px] text-muted-foreground ml-2 border-l border-border pl-2">
-              <Compass className="h-3 w-3 text-cyan" />
-              <span>[ NORTH INDIAN OCEAN ]</span>
-              <span className="text-cyan">/</span>
-              <span>[ BAY OF BENGAL ]</span>
-            </div>
+          <div className="text-[10px] font-medium text-[#64748B] leading-none mt-0.5">
+            Cyclone Intelligence Platform
           </div>
         </div>
       </div>
 
-      {/* Center: Storm Analysis Context */}
-      <div className="hidden md:flex flex-col items-center justify-center text-center">
-        <div className="flex items-center gap-2">
-          <span className="font-display text-sm font-bold uppercase tracking-wider text-foreground">
-            STORM ANALYSIS
-          </span>
-          <span className="border border-cyan/40 bg-cyan/10 px-1.5 py-0.5 text-[8px] font-semibold text-cyan">
-            HISTORICAL DATA
-          </span>
-        </div>
-        <div className="text-[9px] text-muted-foreground mt-0.5">
-          NIO BASIN · MULTIMODAL DATASET ARCHIVE
-        </div>
+      {/* Center status pills */}
+      <div className="hidden lg:flex items-center gap-2">
+        {/* Mode pill */}
+        <span className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${modeColor}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${hasActiveCyclone ? "bg-emerald-500 cg-pulse" : "bg-slate-400"}`} />
+          {modeLabel}
+        </span>
+
+        {/* Model status */}
+        <span className="flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-[11px] font-medium text-[#475569]">
+          <Cpu className="h-3 w-3 text-[#1D4ED8]" />
+          <span className="font-semibold text-[#0F172A]">BaselineFFN</span>
+          <span className="text-[#94A3B8]">·</span>
+          <span>233 params</span>
+          <span className={`h-1.5 w-1.5 rounded-full ml-0.5 ${isModelReady ? "bg-emerald-500" : "bg-amber-400"}`} />
+        </span>
+
+        {/* Data pill */}
+        <span className="flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-[11px] font-medium text-[#475569]">
+          <Database className="h-3 w-3 text-[#1D4ED8]" />
+          IBTrACS · ERA5 · IMD
+        </span>
       </div>
 
-      {/* Right: System Status, Telemetry & Controls */}
-      <div className="flex items-center gap-3 md:gap-4 text-xs">
-        {/* System Status Pill */}
-        <div className="hidden sm:flex items-center gap-2 border border-border/70 bg-panel px-2.5 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-status animate-pulse" />
-          <span className="text-[9px] uppercase text-muted-foreground">STATUS:</span>
-          <span className="text-[9px] font-semibold text-status">
-            {isModelReady
-              ? "BASELINE FFN LOADED · REAL INFERENCE"
-              : isBackendOnline
-              ? "BACKEND ONLINE · STANDBY"
-              : "ANALYSIS MODE"}
-          </span>
+      {/* Right: time */}
+      <div className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-[11px] font-mono font-medium text-[#475569]">
+          <Clock className="h-3 w-3" />
+          {timeStr || "Loading…"}
         </div>
-
-        {/* Model Spec Badge */}
-        <div className="hidden lg:flex items-center gap-1.5 border border-border/70 bg-panel px-2.5 py-1 text-[9px]">
-          <span className="text-muted-foreground">MODEL:</span>
-          <span className="font-semibold text-cyan">BASELINE FFN (233 PARAMS)</span>
-        </div>
-
-        {/* Data Inputs Badge */}
-        <div className="hidden 2xl:flex items-center gap-1.5 border border-border/70 bg-panel px-2.5 py-1 text-[9px]">
-          <span className="text-muted-foreground">DATA:</span>
-          <span className="text-foreground">IBTrACS (HISTORICAL) · ERA5 · INSAT-3D ARCHIVE</span>
-        </div>
-
-        {/* Live UTC Clock */}
-        <div className="border-l border-border pl-3 text-right">
-          <div className="text-[9px] text-muted-foreground">MISSION CLOCK</div>
-          <div className="text-[11px] font-semibold text-foreground sm:text-xs">
-            {timeStr || "LOADING UTC..."}
-          </div>
-        </div>
-
-        {/* Return to Cinematic Intro Button */}
-        <button
-          onClick={onOpenIntro}
-          type="button"
-          className="flex items-center gap-1.5 border border-cyan/40 bg-cyan/10 px-2.5 py-1.5 text-[10px] uppercase tracking-wider text-cyan hover:bg-cyan hover:text-black transition-colors"
-          title="Open Cinematic Entry Visualization"
-        >
-          <Sparkles className="h-3 w-3" />
-          <span className="hidden md:inline">INTRO</span>
-        </button>
       </div>
     </header>
   );

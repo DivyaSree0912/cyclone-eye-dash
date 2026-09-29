@@ -31,8 +31,8 @@ type CycloneMapProps = {
 const cycloneIcon = L.divIcon({
   className: "cyclone-marker-shell",
   html: '<div class="cyclone-marker"><span></span><i></i></div>',
-  iconSize: [52, 52],
-  iconAnchor: [26, 26],
+  iconSize: [44, 44],
+  iconAnchor: [22, 22],
 });
 
 function MapReady() {
@@ -55,7 +55,7 @@ export default function CycloneMap({
   const forecastPath: [number, number][] = [center, ...forecastTrack.map((p) => [p.lat, p.lon] as [number, number])];
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-map">
+    <div className="relative h-full w-full overflow-hidden bg-[#F1F5F9]">
       <MapContainer
         center={center}
         zoom={5}
@@ -73,47 +73,47 @@ export default function CycloneMap({
         <Circle
           center={center}
           radius={255000}
-          pathOptions={{ color: "var(--alert)", weight: 1, fillColor: "var(--alert)", fillOpacity: 0.07 }}
+          pathOptions={{ color: "#DC2626", weight: 1.5, fillColor: "#DC2626", fillOpacity: 0.04 }}
           interactive={false}
         />
         <Circle
           center={center}
           radius={125000}
-          pathOptions={{ color: "var(--alert)", weight: 1, dashArray: "4 5", fillOpacity: 0 }}
+          pathOptions={{ color: "#DC2626", weight: 1, dashArray: "4 5", fillOpacity: 0 }}
           interactive={false}
         />
         <Polyline
           positions={historicalTrack}
-          pathOptions={{ color: "var(--alert)", weight: 2.5, opacity: 0.95 }}
+          pathOptions={{ color: "#DC2626", weight: 2.5, opacity: 0.95 }}
         />
         {historicalTrack.map((position, index) => (
           <CircleMarker
             key={`hist-${position[0]}-${position[1]}`}
             center={position}
             radius={index + 3}
-            pathOptions={{ color: "var(--alert)", fillColor: "var(--alert)", fillOpacity: 1, weight: 1 }}
+            pathOptions={{ color: "#DC2626", fillColor: "#DC2626", fillOpacity: 1, weight: 1 }}
           />
         ))}
         <Marker position={center} icon={cycloneIcon}>
-          <Tooltip permanent direction="right" offset={[24, 0]} className="cyclone-tooltip">
+          <Tooltip permanent direction="right" offset={[20, 0]} className="cyclone-tooltip">
             <strong>{systemName.toUpperCase()}</strong>
-            <span>{windKnots} KT</span>
+            <span>{windKnots} KT (OBSERVED)</span>
           </Tooltip>
         </Marker>
         {showPredictedTrack && (
           <>
             <Polyline
               positions={forecastPath}
-              pathOptions={{ color: "var(--forecast)", weight: 2.5, dashArray: "8 8", opacity: 0.95 }}
+              pathOptions={{ color: "#2563EB", weight: 2.5, dashArray: "6 6", opacity: 0.95 }}
             />
-            {forecastTrack.map((point, index) => (
+            {forecastTrack.map((point) => (
               <CircleMarker
                 key={`fcst-${point.lat}-${point.lon}`}
                 center={[point.lat, point.lon]}
                 radius={5}
-                pathOptions={{ color: "var(--forecast)", fillColor: "var(--map)", fillOpacity: 1, weight: 2 }}
+                pathOptions={{ color: "#2563EB", fillColor: "#FFFFFF", fillOpacity: 1, weight: 2 }}
               >
-                <Tooltip permanent direction="right" offset={[7, 0]} className="forecast-tooltip">
+                <Tooltip permanent direction="right" offset={[8, 0]} className="forecast-tooltip">
                   {point.time.toUpperCase()} (DEMO)
                 </Tooltip>
               </CircleMarker>
@@ -122,18 +122,30 @@ export default function CycloneMap({
         )}
       </MapContainer>
 
+      {/* SST Thermal Overlay */}
       <div className={`sst-overlay ${showSst ? "sst-overlay-visible" : ""}`} aria-hidden />
-      <div className="map-grid" aria-hidden />
-      <div className="pointer-events-none absolute left-4 top-4 z-[500] border border-map-line bg-map-panel/90 px-3 py-2 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
-        <span className="mr-2 inline-block h-1.5 w-1.5 bg-status animate-pulse" />
-        SATELLITE COMPOSITE · ANALYSIS OVERLAY
+
+      {/* Top Left Status Badge */}
+      <div className="pointer-events-none absolute left-4 top-4 z-[500] rounded-lg border border-[#E2E8F0] bg-white/95 px-3 py-2 font-mono text-[11px] text-[#172033] shadow-sm backdrop-blur-xs">
+        <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#16A34A]" />
+        GEOSPATIAL TELEMETRY FEED · ACTIVE
       </div>
-      <div className="pointer-events-none absolute bottom-4 left-4 z-[500] font-mono text-[9px] text-muted-foreground">
-        <div className="mb-1 flex items-center gap-2"><span className="h-px w-8 bg-alert" /> OBSERVED TRACK</div>
-        <div className="flex items-center gap-2"><span className="w-8 border-t border-dashed border-forecast" /> DEMO / HISTORICAL VISUALIZATION</div>
+
+      {/* Bottom Left Legend */}
+      <div className="pointer-events-none absolute bottom-4 left-4 z-[500] rounded-lg border border-[#E2E8F0] bg-white/95 p-2.5 font-mono text-[10px] text-[#172033] shadow-sm backdrop-blur-xs">
+        <div className="mb-1.5 flex items-center gap-2">
+          <span className="h-0.5 w-6 bg-[#DC2626]" />
+          <span className="font-semibold text-[#DC2626]">OBSERVED TRACK</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="w-6 border-t-2 border-dashed border-[#2563EB]" />
+          <span className="font-semibold text-[#2563EB]">DEMO / HISTORICAL TRACK</span>
+        </div>
       </div>
-      <div className="pointer-events-none absolute bottom-4 right-4 z-[500] border border-map-line bg-map-panel/90 px-2 py-1 font-mono text-[9px] text-muted-foreground">
-        1000 KM
+
+      {/* Bottom Right Scale */}
+      <div className="pointer-events-none absolute bottom-4 right-4 z-[500] rounded-md border border-[#E2E8F0] bg-white/95 px-2.5 py-1 font-mono text-[10px] text-[#64748B] shadow-xs">
+        SCALE: 1000 KM
       </div>
     </div>
   );
